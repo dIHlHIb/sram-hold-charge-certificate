@@ -1,0 +1,216 @@
+# sram-hold-charge-certificate
+
+A six-transistor SRAM cell is holding a bit. Noise pushes charge into its two
+storage nodes. How much can it push, on both nodes at once, over and over,
+without any time limit, and still never flip the bit? This repository proves such
+a number for **one modelled cell**. Example: at a 0.56 V supply, with each of the
+six transistors mismatched by up to ±30 mV at its gate, **0.122875 fC of
+disturbance charge per storage node in every 10 ps** is safe: either sign, any
+current waveform, arbitrarily sharp pulses, forever, while the bit lines move
+anywhere between ground and 0.56 V. Neither storage node ever reaches half
+supply. It is a guarantee in one direction: more
+charge may or may not flip the cell. It is a statement about a mathematical
+transistor model, **not about silicon**.
+
+**AI-produced, not reviewed by a human.** The mathematics, the code, the text
+and the separate check were all produced by AI systems. **Built only on macOS
+arm64.**
+
+## The table
+
+`B` is the proved absolute charge per node in every sliding 10 ps window.
+
+| VDD (V) | gate offsets, six independent | B (fC per node per 10 ps) | decision repeated by a second AI session |
+|---:|---:|---:|:---:|
+| 0.55 | ±30 mV | 0.109510 | |
+| **0.56** | **±30 mV** | **0.122875** | yes |
+| **1.00** | **±30 mV** | **1.254** | yes |
+| 0.59 | ±60 mV | 0.116191 | |
+| 0.60 | ±60 mV | 0.129091 | |
+| 1.00 | ±60 mV | 1.165 | |
+| 1.00 | ±10 mV | 1.314 | |
+| 1.00 | zero | 1.498 | yes |
+
+Every row passes the checker and the separate audit program with its `1e−12`
+rounding allowance, and both reject it with `B` raised by 1 %.
+
+Each entry is a lower bound found at that supply. There is no claim of a maximum,
+of monotonicity in the supply, of a minimum supply, or of anything between the
+rows. Other rows, mostly at lower supplies or wider offsets, were computed but
+not confirmed, and none of them is claimed.
+
+**1.498 fC is for zero offsets only.** With ±30 mV offsets the values are
+1.254 fC at 1 V and 0.122875 fC at 0.56 V.
+
+## Exactly what is claimed
+
+For one fixed compact-model **comparison law**, no disturbance with at most `B` of
+absolute charge per node in every sliding 10 ps ever flips the bit, under all of
+these conditions:
+
+* 27 °C;
+* all six transistors 1 µm wide (the fC values belong to this size), 45 nm drawn
+  length, and 0.2 fF extra capacitance on each storage node;
+* word line exactly 0, ideal supply, ground and transistor bodies;
+* each bit line anywhere between 0 and the **row's** VDD, independently, moving
+  continuously except for finitely many jumps in any bounded time;
+* charge injected only at the two storage nodes `Q` and `QB`;
+* six independent, constant gate-voltage offsets within the stated box (a voltage
+  source in series with each gate);
+* start in a rectangle around the stored state that the checker prints.
+
+The precise statement and its proof are in [PROOF.md](PROOF.md).
+
+## Who shows what
+
+The step from a checked row to the guarantee is also written in Lean 4
+([lean/](lean/README.md)) as a conditional theorem. **The interval evaluation of
+the device law is NOT in Lean**: what Lean proves starts from the numbers that
+evaluation is supposed to deliver, taken as hypotheses.
+
+| | |
+|---|---|
+| **Lean proves** (`lean/`) | *if* a row's certificate conditions hold and there is a solution with continuous node voltages, both node deviations from the stored levels stay below half supply for all time: window bound, shared disturbance history, first contact (absolutely continuous charge paths included) |
+| **The interval program computes** (`src/`) | outward-rounded enclosures of the law's charge and current on every tile, the start set, the face levels, and the comparisons that decide a row |
+| **The independent audit re-checks** (`audit/`) | only those comparisons, with its own sums in ordinary floating point and a `1e−12` allowance; it takes the enclosures from the interval program |
+| **Only assumed** | the device law (the comparison law stands for the cell), ideal supply, ground and bodies, word line at 0, at most `B` per node in every sliding 10 ps |
+
+No Lean proof reads the program's output, and **no run of the C++ is turned into a
+Lean certificate**: no `RowCertificate` is constructed for any row. That the computed numbers satisfy the
+hypotheses of the Lean theorem rests on the C++ code. The existence of a solution
+is argued on paper ([PROOF.md](PROOF.md), section 7), and the compiler and
+arithmetic assumptions are in its section 8.
+
+## What it does not say
+
+* **Read is not proved.** Nor is write, a word-line edge, power-up or a change of
+  supply.
+* **Nothing about silicon, about a foundry process, or about ngspice itself.** The
+  law is built from a public *predictive* card and is not asserted to equal any
+  simulator.
+* Nothing about other transistor sizes, temperatures, loads or cells.
+* Nothing about supply or ground bounce, body noise, word-line noise, or charge
+  injected anywhere else.
+* The bit lines are free only between 0 and the row's VDD. A 1 V precharge on a
+  cell at 0.56 V is not covered.
+* The offsets are fixed mismatch, not noise, process corners or card changes.
+* Currents are functions of time. Arbitrarily narrow pulses are covered; an ideal
+  impulse (infinite current) is the limit and is not itself covered.
+* How close each `B` is to the smallest disturbance that flips the cell is not
+  stated: no program that searches for flips is in this repository. The proof
+  forbids even reaching half supply, which is stricter than not flipping.
+
+## The separate check
+
+A second AI session, given the result, wrote its own programs. It repeated the
+barrier decision for four cases (the three rows marked "yes" and one further
+coarser-grid case) with no failed contact, and saw them rejected when `B` was
+raised by 1 % (three cases tried); compared the law with the tile intervals at
+15.5 million points (none outside); and searched for disturbances that leave the
+certified region (none found). Of those programs only the audit is in this
+repository, so the sampling and the searches cannot be rerun from it. Their
+limits: the tile intervals come from the checker and were tested by sampling, not
+derived again by other interval code; the sampling and the searches used the same
+transistor code (with their own circuit assembly), so they would not reveal a
+transcription error in the law; the searches with offsets were thin. It is not
+peer review.
+
+`audit/audit.cpp` is its audit program, changed in how it takes its input and
+reports its result. It uses ordinary floating point; its `1e−12` allowance
+was chosen, not derived from an error analysis. `./check.sh` runs it on every row
+it proves.
+
+## Run it
+
+**The model card and its table of values are not in this repository. Get the card
+yourself from PTM**, the [Predictive Technology Model site](https://mec.umn.edu/ptm) ("45nm
+PTM: HP" under bulk CMOS). You also need a C++17 compiler.
+
+```sh
+./check.sh /path/to/45nm_HP.pm          # the 0.56 V and 1 V ±30 mV rows + audit
+./check.sh /path/to/45nm_HP.pm --all    # then the other six rows
+MATHLIB_ROOT=/path/to/mathlib4 ./check.sh /path/to/45nm_HP.pm   # and the Lean proofs
+```
+
+The Lean step needs Lean 4.19.0 (on `PATH`, or named by `LEAN`) and a built
+Mathlib v4.19.0 named by `MATHLIB_ROOT`. Without `MATHLIB_ROOT` the script says
+`SKIPPED` and the proofs are not checked. The Lean proofs need no model card and
+can be run alone with `lean/check.sh`.
+
+On the machine used the default run took 34 s, or 80 s with the Lean step.
+`--all` needs about 6 more minutes of processor time (more wall time on a busy
+machine) and about 70 MB in `build/`. The C++ part uses one thread and well under
+1 GB. Logs go to `build/`. Tested only on arm64 macOS with Apple clang. Set `CXX` to choose a compiler; it needs IEEE binary64 without
+extended precision.
+
+## The law and its numbers
+
+The transistor equations in `src/` were written for this work, following the
+BSIM4 4.8 formulation. **No BSIM source code and no model card is included.**
+
+The parameter values are those of the **PTM 45 nm high-performance bulk card**
+(header "PTM High Performance 45nm Metal Gate / High-K / Strained-Si, nominal
+Vdd = 1.0V"), from the [Predictive Technology Model site](https://mec.umn.edu/ptm)
+("45nm PTM: HP" under bulk CMOS). That site states no permission to redistribute
+its files. `src/card.cpp` reads the values the law uses,
+turns them into `build/params.inc` and checks a digest over them
+(`e1a3fde4d8cf5cb7`); a card in which any of these values differs is
+refused. Other card entries are not compared: the law fixes them itself (for
+example `cgidl`, `dvt0`, `a0`), so the table does not depend on them.
+
+Two copies give that digest: one with `version = 4.0` in its header lines (SHA-256
+`67416a8a667c8e78398de4fc5500bb76cac63bb632de0cc0d3d5d49747d0a183`) and the one
+used in the work, which sets `version 4.8.0`, `cvchargemod 1`, `rbodymod 0`,
+`rgatemod 0` (SHA-256
+`42f411f1a4b2ba5871a7a0fa68448073c0c2bdc01a6a69c20e03e3f20e7689c2`). Those
+switches do not enter the law, which is fixed by the code and the values.
+
+Please credit the model: W. Zhao and Y. Cao, "New generation of predictive
+technology model for sub-45nm early design exploration", *IEEE Trans. Electron
+Devices* 53(11), 2006; and BSIM4 is the work of the UC Berkeley BSIM group.
+
+## Prior work
+
+Found in a scoped search during the work. **It does not establish priority.** The
+summaries are from that search.
+
+* Song, Yu and DinakarRao, TCAD 2014:
+  [SRAM reachability under transistor variation](https://mason.gmu.edu/~spudukot/Files/TCAD14.pdf)
+  (40 nm, threshold shifts as linearised added drain currents, finite read and
+  write tests). The closest circuit-level precedent found.
+* Miller and Brewer, DATE 2013:
+  [formal variation bounds](https://past.date-conference.com/proceedings-archive/2013/PDFFILES/10.5_3.PDF),
+  SAT-based study of SRAM steady states.
+* Dong, Li and Huang, ICCAD 2008:
+  [SRAM dynamic margin](https://www.cecs.uci.edu/~papers/iccad08/PDFs/Papers/05C.1.pdf),
+  which already discusses injected current and the hold separatrix.
+* Garg, Li and Khatri:
+  [critical charge of a held cell](https://people.engr.tamu.edu/sunilkhatri/projects-web/papers/rg-sramseu.pdf)
+  for a double-exponential strike, simplified gate model compared with PTM 90 nm
+  HSPICE.
+* General methods: Prajna, Jadbabaie and Pappas,
+  [barrier certificates](https://web.mit.edu/~jadbabai/www/papers/TAC05-Barrier.pdf);
+  Sontag, [integral input-to-state stability](https://sontaglab.org/FTPDIR/iiss.pdf).
+
+No comparable demonstration of the joint claim (all current shapes, all offsets in
+a box, free bit lines, unlimited duration) was found. The contribution claimed is
+narrow; this is neither a first SRAM verification nor a guarantee for silicon or
+a commercial simulator.
+
+## Files
+
+| | |
+|---|---|
+| `PROOF.md` | the statement and the argument |
+| `check.sh` | build and run; the table of rows with grid and face settings |
+| `src/card.cpp` | reads the model card values |
+| `src/law.hpp`, `src/device.h`, `src/jet.hpp`, `src/clip.h` | the transistor law |
+| `src/interval.h` | outward-rounded interval arithmetic |
+| `src/enclose.hpp` | the cell and its tiles |
+| `src/start.hpp` | the start set |
+| `src/proof.hpp` | faces, search and decision |
+| `src/check.cpp` | proves one row |
+| `audit/` | the separate audit |
+| `lean/` | the conditional theorem in Lean |
+
+Licence: MIT.
