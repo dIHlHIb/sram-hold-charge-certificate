@@ -83,7 +83,8 @@ arithmetic assumptions are in its section 8.
 
 ## What it does not say
 
-* **Read is not proved.** Nor is write, a word-line edge, power-up or a change of
+* **Read is not covered by this table.** A separate package, [read/](read/README.md), treats one read protocol at 1 V with its own proof.
+* Nothing about write, a word-line edge during hold, power-up or a change of
   supply.
 * **Nothing about silicon, about a foundry process, or about ngspice itself.** The
   law is built from a public *predictive* card and is not asserted to equal any

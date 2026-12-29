@@ -1,0 +1,5 @@
+REFUSED contract mismatch
+Timing rejected the changed receipt.
+--paired requires ngspice
+selected face 1 from 0.861437731 to 0.861437731 residual 0.003583653
+REFUSED outward drift

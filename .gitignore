@@ -2,3 +2,4 @@ build/
 .DS_Store
 *.pm
 .lake/
+.build-*/

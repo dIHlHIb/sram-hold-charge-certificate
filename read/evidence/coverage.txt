@@ -1,0 +1,42 @@
+inverters box_evals 51404
+idle min diagonal slacks storage 2.39239 line/device 0.804972
+ports box_evals 62159
+active min diagonal slacks storage 2.39239 line/device 0.423454
+ports box_evals 189150
+port pairs times voltage tiles 11448
+port pairs times voltage tiles 1625616
+initial |z| 0.009869777 0.01436211 fC, DC inward margin 0.00054991 mA
+selected   kept 334433 drift_checks 682413 min_margin 0.00021740576 mA x [-0.165,0.235] y [-0.095,0.315]
+idle 0     kept 2447 drift_checks 9215 min_margin 0.0002239108 mA x [-0.06,0.235] y [-0.095,0.19]
+idle 1     kept 1769 drift_checks 6907 min_margin 0.0023521749 mA x [-0.06,0.21] y [-0.075,0.15]
+idle 2     kept 1340 drift_checks 5834 min_margin 0.0022787755 mA x [-0.06,0.185] y [-0.065,0.125]
+idle 3     kept 998 drift_checks 4694 min_margin 0.00025945653 mA x [-0.06,0.165] y [-0.055,0.105]
+idle 4     kept 779 drift_checks 3700 min_margin 0.00071054086 mA x [-0.06,0.14] y [-0.055,0.09]
+idle 5     kept 651 drift_checks 3372 min_margin 0.00031685997 mA x [-0.06,0.125] y [-0.05,0.08]
+idle 6     kept 555 drift_checks 3082 min_margin 0.00075214863 mA x [-0.06,0.115] y [-0.05,0.07]
+idle 7     kept 472 drift_checks 2777 min_margin 6.6063873e-05 mA x [-0.055,0.1] y [-0.05,0.06]
+idle 8     kept 415 drift_checks 2543 min_margin 6.6063873e-05 mA x [-0.055,0.09] y [-0.05,0.06]
+idle 9     kept 375 drift_checks 2428 min_margin 6.6063873e-05 mA x [-0.055,0.085] y [-0.05,0.055]
+idle 10    kept 336 drift_checks 2263 min_margin 6.6063873e-05 mA x [-0.055,0.075] y [-0.045,0.05]
+idle 11    kept 308 drift_checks 2176 min_margin 0.00013685772 mA x [-0.055,0.07] y [-0.045,0.05]
+idle 12    kept 286 drift_checks 2085 min_margin 4.8028488e-05 mA x [-0.055,0.07] y [-0.045,0.05]
+idle 13    kept 273 drift_checks 2071 min_margin 4.8028488e-05 mA x [-0.05,0.065] y [-0.045,0.045]
+idle 14    kept 260 drift_checks 2004 min_margin 4.8028488e-05 mA x [-0.05,0.065] y [-0.045,0.045]
+idle 15    kept 249 drift_checks 1979 min_margin 0.00037080386 mA x [-0.05,0.06] y [-0.045,0.045]
+ready      kept 242 drift_checks 1897 min_margin 0.0013373664 mA x [-0.05,0.055] y [-0.045,0.045]
+off 0 Id [3.5478268e-08,1.9499234e-07] dd [0.80603969,0.86224019] |ds| 2.4072547e-18, recovery Id [3.5478268e-08,1.9499234e-07] dd [0.80603969,0.86224019] |ds| 4.4270128e-18
+off 1 Id [5.0833124e-07,0.0003005956] dd [0.80603899,0.86224017] |ds| 2.8963583e-05, recovery Id [4.2441772e-08,0.001673161] dd [0.80603534,0.86224019] |ds| 0.00017449263
+release drain charge [0.88075235,0.90138437]
+all WL HId [-1.3621782e-07,4.2908792e-07] LId [4.2922581e-08,1.3069272] HQd [0.50199457,0.91524657] LQd [0.20150609,0.91538378] Id-.5F [-0.19892092,0.83605116]
+plateau HId [-1.3621782e-07,4.2908792e-07] LId [0.21342935,1.3069272] HQd [0.50199457,0.63170079] LQd [0.20150609,0.62338391] Id-.5F [0.52250914,0.83605116]
+corner mix records 2281 [0.534811172636,0.715762394671]
+corner QH records 2281 [0.536488062347,0.631565990802]
+corner QL records 2281 [0.250604549577,0.621065233272]
+idle compensated leakage records 242 [-0.000123491835054,0.000146581616454]
+restricted kept 333477
+above crossing records 155797 [0.00687555894657,0.840159132396]
+restricted plateau records 36395 [0.569188923042,0.840159132396]
+nonpositive z records 8162 [0.0412790708228,1.09155293621]
+restricted QH records 36395 [0.501994571955,0.631700790881]
+restricted QL records 36395 [0.406709167914,0.623383913811]
+end box_evals 236881

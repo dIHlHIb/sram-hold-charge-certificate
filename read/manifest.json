@@ -1,0 +1,42 @@
+{
+  "format": 1,
+  "compile": [
+    "-std=c++17",
+    "-O2",
+    "-fno-fast-math",
+    "-ffp-contract=off"
+  ],
+  "card_sha256": "67416a8a667c8e78398de4fc5500bb76cac63bb632de0cc0d3d5d49747d0a183",
+  "value_digest": "e1a3fde4d8cf5cb7",
+  "files": {
+    "LICENSE": "15554ffce5d27b82d06aeb1ecab260338fca93a9b3f4bf6b3f61365fc2a94835",
+    "PROOF.md": "f4c9a8d41ec304a64eea959daa749806beabfe69a4602aea168cf11ac9c42922",
+    "README.md": "02a82ea258b3c2c22dfb46f12760d54d425f0f49ae6d5660759a8f91fb3ac405",
+    "audit/paired.py": "8af2f0f1784a115a4d4a4050a01059cc9de12cf7c185900abd4d9480a2ed7e2f",
+    "audit/spice.py": "4b10457577cbd801853040d4a061badb21d332b8245927bf444af5723bc34d59",
+    "contract.def": "8e9c14b6bf57305c23227a98ef1dcc8c64bac429f8dffd2f4a638da4f47c9571",
+    "evidence/coverage.txt": "4369ff7f30bc6839ce295d99cc75ea68ddda2880588d0629e0c8d0205628ddfa",
+    "evidence/lean.txt": "5be8664422366834b1308be3aaf6a8347a480d50209a113d3e9fce7f82783037",
+    "evidence/levels.csv": "b9a47816b7ee2bef92390334128e1df9c529b91ef74b53bb87798f2f51d3eb42",
+    "evidence/negative.txt": "90e3c73ca39c6a7fcf88ed3317f47acdd314e9d332719e3f605fbd5d6466d7b8",
+    "evidence/timing.txt": "13aa7330db0082f29695866fbd36781d3ab9df733fcbd57e2a2926f711b55037",
+    "lean/Cycles.lean": "d9e5220ba9528d8260169762fd746a0d01db04f6af5002425e2609810324f1ea",
+    "lean/History.lean": "6e5f45bf579ef7f3d2e96199d9782845348c796024171effa305c7dcb581821c",
+    "lean/Numbers.lean": "04f8469471bb8b69c383bef4f8ee7cc294e2b851412819d7e9f00918dc22d682",
+    "lean/Rational.lean": "018b85cd38ae4bec374064e692bcfdf1fc49ff5b87949c9c4ee3cc7f9da80850",
+    "lean/Recovery.lean": "e5c9cb32fd02f4229c6b5e48838cd6ff51ea5f87b44021f2584022ba034708e7",
+    "lean/Signal.lean": "82c2cdd6e7e7f7dc81bd3ac9e30df244230edb050ee617daf6185cec777499ee",
+    "run.sh": "aee9932f9e81179c605384ed1663ad9ed550314c9e199feb75ee4b0ae14ca433",
+    "src/card.cpp": "7fba2d9c3ba8c7c75e9b3bda0c324df0f4229148850f16f0d209ec50f9ccf402",
+    "src/clip.h": "7375a091bb0b8c6cf3cdd49366763ffab51ae9bae5347dec50faa56aa9ddd2e8",
+    "src/column.cpp": "bc82757efd3b80f9deed2b0e793ae533f26626ca821ce47babdbd1655d871d7e",
+    "src/contract.hpp": "11705fb5e824fbee4dbb5d9d228fc4faf10a220de10ce2685ff0056f318bd5d4",
+    "src/device.h": "8abf1b29367bd355852c3b0666c4ea5452bb084f971628b4352427853a204dbe",
+    "src/enclose.hpp": "0bddb71d32af8a1ef69d1f91bc172fb9e5894ff3ce22cbd040873732e150c26c",
+    "src/interval.h": "aeaea7115f7fe68d2779ca42ce5661b41009d39e3b8892d767f815d1d08b3d60",
+    "src/jet.hpp": "16d6d3758c09c94b242c169624983fd4ece62d374ba50e3a0f07bbccaba68e30",
+    "src/law.hpp": "694215a73b1152525b3556b1a443742ce05a2d73fbf4de7fbf0d5b3ea413c6a4",
+    "src/run.py": "b6489c40e8978884778293ddf159462a6d578080a2c55d91ed2de76c9b3e8622",
+    "src/timing.py": "5842992af60945898be27c96724375b5ca0175c19a4afb2504bf9c080d685624"
+  }
+}
