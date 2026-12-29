@@ -1,0 +1,5 @@
+Rejected altered input (port digest).
+Rejected altered input (unit mismatch).
+Rejected altered input (coefficient).
+Lean rejected the 5-row deficit at D=433 ps.
+Lean rejected the 9-row deficit at D=10449 ps.

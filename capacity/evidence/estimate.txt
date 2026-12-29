@@ -1,0 +1,16 @@
+Forced trap 0.700 V  selected 0.84810663 idle 0.00001593 delta100to200 0.14470309 mA
+Forced trap 0.850 V  selected 0.89563891 idle 0.00002761 delta100to200 0.05510066 mA
+Forced gear 0.700 V  selected 0.71336281 idle 0.00001593 delta100to200 0.00000000 mA
+  4 rows total 2.8644069 mA
+  5 rows total 3.5777537 mA
+  6 rows total 4.2911006 mA
+  7 rows total 5.0044475 mA
+  8 rows total 5.7177944 mA
+  9 rows total 6.4311413 mA
+Forced gear 0.850 V  selected 0.74043376 idle 0.00002761 delta100to200 0.00000000 mA
+  4 rows total 2.9733915 mA
+  5 rows total 3.7137977 mA
+  6 rows total 4.4542038 mA
+  7 rows total 5.1946100 mA
+  8 rows total 5.9350161 mA
+  9 rows total 6.6754223 mA

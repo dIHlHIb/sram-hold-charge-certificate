@@ -1,0 +1,88 @@
+import Numbers
+
+-- Generated from independent Fraction arithmetic.
+namespace Capacity
+theorem match1 :
+    need 1 = 807785457000000000 ∧
+    burst 1 = 1950232597638745790 ∧
+    room 1 = 19636391040840000000 ∧
+    sustained 1 = 699977918000000000 ∧
+    bank 1 = 59477112734598745790 ∧
+    offNeed 1 = 37531170000000000 ∧
+    offBurst 1 = 100367309895198094 ∧
+    offRoom 1 = 1410577080330000000 := by decide +kernel
+theorem match2 :
+    need 2 = 1579849954000000000 ∧
+    burst 2 = 3800200033672670460 ∧
+    room 2 = 19524702294160000000 ∧
+    sustained 2 = 1389953596000000000 ∧
+    bank 2 = 60880611545992670460 ∧
+    offNeed 2 = 39341380000000000 ∧
+    offBurst 2 = 100469458185575068 ∧
+    offRoom 2 = 1410577032980000000 := by decide +kernel
+theorem match3 :
+    need 3 = 2351914451000000000 ∧
+    burst 3 = 5650167469706595130 ∧
+    room 3 = 19413013547480000000 ∧
+    sustained 3 = 2079929274000000000 ∧
+    bank 3 = 62284110357386595130 ∧
+    offNeed 3 = 41151590000000000 ∧
+    offBurst 3 = 100571606475952042 ∧
+    offRoom 3 = 1410576985630000000 := by decide +kernel
+theorem match4 :
+    need 4 = 3123978948000000000 ∧
+    burst 4 = 7500134905740519800 ∧
+    room 4 = 19301324800800000000 ∧
+    sustained 4 = 2769904952000000000 ∧
+    bank 4 = 63687609168780519800 ∧
+    offNeed 4 = 42961800000000000 ∧
+    offBurst 4 = 100673754766329016 ∧
+    offRoom 4 = 1410576938280000000 := by decide +kernel
+theorem match5 :
+    need 5 = 3896043445000000000 ∧
+    burst 5 = 9350102341774444470 ∧
+    room 5 = 19189636054120000000 ∧
+    sustained 5 = 3459880630000000000 ∧
+    bank 5 = 65091107980174444470 ∧
+    offNeed 5 = 44772010000000000 ∧
+    offBurst 5 = 100775903056705990 ∧
+    offRoom 5 = 1410576890930000000 := by decide +kernel
+theorem match6 :
+    need 6 = 4668107942000000000 ∧
+    burst 6 = 11200069777808369140 ∧
+    room 6 = 19077947307440000000 ∧
+    sustained 6 = 4149856308000000000 ∧
+    bank 6 = 66494606791568369140 ∧
+    offNeed 6 = 46582220000000000 ∧
+    offBurst 6 = 100878051347082964 ∧
+    offRoom 6 = 1410576843580000000 := by decide +kernel
+theorem match7 :
+    need 7 = 5440172439000000000 ∧
+    burst 7 = 13050037213842293810 ∧
+    room 7 = 18966258560760000000 ∧
+    sustained 7 = 4839831986000000000 ∧
+    bank 7 = 67898105602962293810 ∧
+    offNeed 7 = 48392430000000000 ∧
+    offBurst 7 = 100980199637459938 ∧
+    offRoom 7 = 1410576796230000000 := by decide +kernel
+theorem match8 :
+    need 8 = 6212236936000000000 ∧
+    burst 8 = 14900004649876218480 ∧
+    room 8 = 18854569814080000000 ∧
+    sustained 8 = 5529807664000000000 ∧
+    bank 8 = 69301604414356218480 ∧
+    offNeed 8 = 50202640000000000 ∧
+    offBurst 8 = 101082347927836912 ∧
+    offRoom 8 = 1410576748880000000 := by decide +kernel
+theorem match9 :
+    need 9 = 6984301433000000000 ∧
+    burst 9 = 16749972085910143150 ∧
+    room 9 = 18742881067400000000 ∧
+    sustained 9 = 6219783342000000000 ∧
+    bank 9 = 70705103225750143150 ∧
+    offNeed 9 = 52012850000000000 ∧
+    offBurst 9 = 101184496218213886 ∧
+    offRoom 9 = 1410576701530000000 := by decide +kernel
+#print axioms match5
+#print axioms match9
+end Capacity
