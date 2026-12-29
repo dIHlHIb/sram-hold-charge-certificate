@@ -86,6 +86,7 @@ arithmetic assumptions are in its section 8.
 * **Read is not covered by this table.** A separate package, [read/](read/README.md), treats one read protocol at 1 V with its own proof.
 * [capacity/](capacity/README.md) shows that for one model cell, up to four rows at a 3.300 mA clamp per line stay within a 0.70–1.10 V line guard. With five equal bits and full drive sustained from 10 to 434 ps after release, a line leaves the guard. Lean checks the charge accounting. The circuit argument is on paper.
 * [resistive/](resistive/README.md) puts a resistor of up to 20 Ω between the head and the far half of each line. For one model cell, any one to four rows can still be selected with one 3.300 mA clamp per line, even if all four are at the far tap. The lines are modelled with two taps each. Lean checks the numerical inequalities. The circuit argument is on paper.
+* [delay/](delay/README.md) lets the clamp of that two-tap model react to a voltage up to 1 ps old, with a delay that is constant during one evaluation. The same cap, sampling time and precharge still work for any one to four rows. Lean checks both voltage guards and both readouts during evaluation for the stated charge model. Precharge, storage and repeated reads are argued on paper. A lag, jitter and silicon are not covered.
 * Nothing about write, a word-line edge during hold, power-up or a change of
   supply.
 * **Nothing about silicon, about a foundry process, or about ngspice itself.** The
