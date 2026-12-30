@@ -20,6 +20,8 @@ arm64.**
 
 The [higher-current read extension](more-rows/README.md) changes the evaluation feedback. At 80 ps the same matched two-tap cell and load model admits any one to five rows with a revised head driver per line, or up to twelve with a local boost at both ends. These conditional results lift the 3.300 mA cap. The twelve-row example assumes a 5 fs response time. Driver implementation and silicon feasibility remain open.
 
+The [second transistor card](second-card/README.md) repeats the read and hold bounds with the PTM 32 nm HP model at 0.9 V: any one to four rows with a 3.300 mA cap per line, sensing at 50 ps, and 1.029 fC per storage node in every 10 ps for hold. The comparison planned at 1 V failed the certificate checks with the original settings. The 0.9 V point and its clock were chosen after that.
+
 Run `python3 paper/check.py` for the saved-data arithmetic. See the [proof boundary and licences](paper/README.md).
 
 ## The table
