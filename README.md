@@ -18,6 +18,8 @@ arm64.**
 
 [Conditional bounds for multirow SRAM reads](paper/paper.pdf) brings together the conditional two-tap read proofs and the [separate write and margin results](https://github.com/dIHlHIb/sram-write-cycle-device-margins). In the specified model, the stated feedback and restart conditions allow any one to four rows, even all remote, with a 3.300 mA evaluation cap per line. Under sustained drive through 434 ps, a particular five-row input defeats the guard for every policy with that cap, the same charge stores and a continuing solution. The [five-row extension](five-rows/README.md) closes the 80 ps question for the paper’s feedback laws. One allowed matched load and input defeat the joint guard before the first strobe. Arbitrary capped policies at 80 ps remain open. Guard loss alone does not establish a wrong flag or a bit flip. The write result has its own line and driver requirements. The paper and checker used AI extensively. Independent AI checks re-derived parts of the underlying arguments. No human expert or journal has reviewed this paper.
 
+The [higher-current read extension](more-rows/README.md) changes the evaluation feedback. At 80 ps the same matched two-tap cell and load model admits any one to five rows with a revised head driver per line, or up to twelve with a local boost at both ends. These conditional results lift the 3.300 mA cap. The twelve-row example assumes a 5 fs response time. Driver implementation and silicon feasibility remain open.
+
 Run `python3 paper/check.py` for the saved-data arithmetic. See the [proof boundary and licences](paper/README.md).
 
 ## The table
