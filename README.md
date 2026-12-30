@@ -16,6 +16,10 @@ transistor model, **not about silicon**.
 and the separate check were all produced by AI systems. **Built only on macOS
 arm64.**
 
+[Conditional bounds for multirow SRAM reads](paper/paper.pdf) brings together the conditional two-tap read proofs and the [separate write and margin results](https://github.com/dIHlHIb/sram-write-cycle-device-margins). In the specified model, the stated feedback and restart conditions allow any one to four rows, even all remote, with a 3.300 mA evaluation cap per line. Under sustained drive through 434 ps, a particular five-row input defeats the guard for every policy with that cap, the same charge stores and a continuing solution. Five at the 80 ps observation remains open. The write result has its own line and driver requirements. The paper and checker used AI extensively. Independent AI checks re-derived parts of the underlying arguments. No human expert or journal has reviewed this paper.
+
+Run `python3 paper/check.py` for the saved-data arithmetic. See the [proof boundary and licences](paper/README.md).
+
 ## The table
 
 `B` is the proved absolute charge per node in every sliding 10 ps window.
@@ -88,7 +92,7 @@ arithmetic assumptions are in its section 8.
 * [resistive/](resistive/README.md) puts a resistor of up to 20 Ω between the head and the far half of each line. For one model cell, any one to four rows can still be selected with one 3.300 mA clamp per line, even if all four are at the far tap. The lines are modelled with two taps each. Lean checks the numerical inequalities. The circuit argument is on paper.
 * [delay/](delay/README.md) lets the clamp of that two-tap model react to a voltage up to 1 ps old, with a delay that is constant during one evaluation. The same cap, sampling time and precharge still work for any one to four rows. Lean checks both voltage guards and both readouts during evaluation for the stated charge model. Precharge, storage and repeated reads are argued on paper. A lag, jitter and silicon are not covered.
 * Nothing about write, a word-line edge during hold, power-up or a change of
-  supply. A separate package, `sram-write-cycle-device-margins`, treats writing the
+  supply. A separate package, [sram-write-cycle-device-margins](https://github.com/dIHlHIb/sram-write-cycle-device-margins), treats writing the
   1 V cell and how far the line currents of the read guards may move.
 * **Nothing about silicon, about a foundry process, or about ngspice itself.** The
   law is built from a public *predictive* card and is not asserted to equal any
@@ -218,4 +222,4 @@ a commercial simulator.
 | `audit/` | the separate audit |
 | `lean/` | the conditional theorem in Lean |
 
-Licence: MIT.
+The MIT licence applies except for the [paper text](paper/LICENSE-TEXT.md), which uses CC BY 4.0.

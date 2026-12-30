@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite this manuscript if you use its comparison or its numerical audit. AI-produced, no human review."
+title: "Conditional bounds for multirow SRAM reads with a current-limited bit-line clamp"
+type: software
+authors:
+  - name: "dIHlHIb"
+license:
+  - MIT
+  - CC-BY-4.0

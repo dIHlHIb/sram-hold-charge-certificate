@@ -1,0 +1,24 @@
+# Literature and scope
+
+**Multirow clamping and positional errors precede this analysis.** The contribution evaluated here is a conditional calculation connecting these concerns to an explicit per-line current limit, logic decisions and the state handed to the next read.
+
+## Circuits and sensing
+
+- **Dhori et al.** The [European application](https://patents.google.com/patent/EP4116976A1/en) and [granted text](https://patents.google.com/patent/EP4116976B1/en) describe threshold detection on a bit-line pair during simultaneous row access and selective activation of a clamp. The [voltage-clamping read circuit](https://patents.google.com/patent/US12640193B2/en) describes protection against unintended writes with current copying and integration. These are circuit disclosures. No inference about performance or patent status is needed.
+- **Kneip and Bol.** The [study of analog non-idealities](https://doi.org/10.1109/TCSI.2021.3058510), section IV-B and Figure 11 in the [author copy](https://research.dial.uclouvain.be/server/api/core/bitstreams/2cb79a71-ef5c-4a40-84de-c7a4a115b81e/content), already relates bit-line resistance, cell position and fixed-time dot-product errors. In that comparison mismatch had a larger effect. A worst-case voltage guard cannot rank measured failure causes.
+- **Jeloka et al.** The [configurable memory](https://doi.org/10.1109/JSSC.2016.2515510) uses multiple-word logic and single-ended sensing. See the [author copy](https://blaauw.engin.umich.edu/wp-content/uploads/sites/342/2018/02/Jeloka-A-28nm-configurable-memory.pdf). AND and NOR are established operations. The observation in this paper ends at the two unloaded heads.
+- **Lin et al.** The [cascade mirror abstract](https://ieeexplore.ieee.org/abstract/document/9381242) explicitly connects voltage clamping with proportional current copying. A binary flag does not establish an analog output code.
+- **Kang et al.** The [weighted pulse design](https://doi.org/10.1109/JSSC.2017.2782087) uses duration to encode weights. **Si et al.** use a [dual-split product sum and an input-aware reference](https://doi.org/10.1109/TCSI.2019.2928043). Each solves a different observation problem.
+- **Jeong and Park.** The [short-pulse paper](https://doi.org/10.1109/ISOCC50952.2020.9333058) describes consecutive short word-line pulses and skewed sensing in its [indexed abstract](https://pure.korea.ac.kr/en/publications/fast-6t-sram-bit-line-computing-with-consecutive-short-pulse-word/). The [adaptive underdrive disclosure](https://patents.google.com/patent/US12354644B2/en) also changes the admissible waveform. Neither approach is ruled out by a sustained full-drive exclusion.
+- **Spetalnick and Raychowdhury.** Their [design-space analysis](https://doi.org/10.1109/TCSI.2021.3138057) compares sensitivity to timing and bit-cell current errors. See the [discussion of timing sensitivity](https://bpb-us-e1.wpmucdn.com/sites.gatech.edu/dist/e/220/files/2022/01/Spetalnick2022TCAS.pdf#page=11). This is a reason to distinguish the scheduling inequality from realized timing.
+
+## Verification and modeling
+
+[Dong, Li and Huang](https://www.cecs.uci.edu/~papers/iccad08/PDFs/Papers/05C.1.pdf) study SRAM dynamic stability. [Song, Yu and Pudukotai DinakarRao](https://mason.gmu.edu/~spudukot/Files/TCAD14.pdf) already verify SRAM trajectories under variation by reachability, including read and write. [Fawaz and Najm](https://www.eecg.utoronto.ca/~najm/papers/iccad17-mohammad.pdf) study transient voltage bounds under constrained grid currents. The distinctive comparison here uses joint cell and drain bounds, signed endpoint charge and absolute disturbance windows that persist between operations. Neither reachability nor network voltage comparison is claimed as a new technique.
+
+The device basis is Berkeley BSIM and the [predictive modeling work of Zhao and Cao](https://doi.org/10.1109/TED.2006.884077). Obtain the card separately as described in the [read package](https://github.com/dIHlHIb/sram-hold-charge-certificate/tree/697f68dbf864b1531eab8fba791ee639aa5974ca). The mathematical law is fixed by that package's real expressions and selected parameters.
+
+## Search record
+
+A fresh public search covered simultaneous word-line selection, selective pair clamps, bit-line current mirrors, word-line underdrive, multirow SRAM read disturbance, bit-line location and fixed-time errors, SRAM reachability with transistor variation, and transient current-constrained grid verification. Searches used public technical terms. The short-pulse work and the timing-sensitivity comparison above expand the earlier comparisons. The evidence includes article text, abstracts, indexed excerpts and patent descriptions. It is a targeted review. We found no matching joint guarantee in the sources inspected and make no general priority claim. Numerical values in the paper come from the pinned proof inputs and arithmetic, never from macro comparisons.
+

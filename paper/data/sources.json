@@ -1,0 +1,232 @@
+{
+  "commits": {
+    "H": "697f68dbf864b1531eab8fba791ee639aa5974ca",
+    "W": "f958d9c9097e5856738df799c8d2fe1decbb8ebb"
+  },
+  "files": {
+    "H/capacity/evidence/charges.txt": "f2480af7bf1bffe80799b8a5f593afaf8c0abf05b50bc1c9bafbd897fabce297",
+    "H/capacity/evidence/coverage.txt": "3066480c4068d5028c1fbbbc2e0cd3452f70a5586300439afc3d0bd2b5c5f641",
+    "H/capacity/evidence/levels.csv": "e60f5f367951013fffb65533a850f53189dad7b0d15422b0e33fc242a4dcea36",
+    "H/capacity/evidence/ports.csv": "dcb7455d2571746913bbc1b5d771e72c5e0f3106e8548617b61194e7dcfc1755",
+    "H/read/evidence/timing.txt": "13aa7330db0082f29695866fbd36781d3ab9df733fcbd57e2a2926f711b55037",
+    "W/margins/data/coverage.txt": "3066480c4068d5028c1fbbbc2e0cd3452f70a5586300439afc3d0bd2b5c5f641",
+    "W/margins/data/levels.csv": "e60f5f367951013fffb65533a850f53189dad7b0d15422b0e33fc242a4dcea36",
+    "W/margins/data/ports.csv": "dcb7455d2571746913bbc1b5d771e72c5e0f3106e8548617b61194e7dcfc1755",
+    "W/margins/data/residual.csv": "0cea8ecd242edd28f583c2d2906ad5f45f1090c81c9fe95a4149568c63b385e2",
+    "W/margins/results/margins.csv": "599a7009135cdd644a27f64335eb0d9452559f0e3ca37f6078bb49881afcce77",
+    "W/write/evidence/half.ledger": "4accc2573f5f3884b9f0d168e29187d9a6c7cb3dbc28061129bd174e27dc5d92",
+    "W/write/evidence/idle.levels": "0611fb2d060dced4aadcdb5b4280edf882ba10a94c0a7f84133cf7b0369a85dc",
+    "W/write/evidence/port.ledger": "75f0de3cf19e738a6dca59dbbd1e56efed92768963095ef32190df6344ce9a98",
+    "W/write/evidence/restore.ledger": "9882032cd02610da49d1ab2338185154765d0226e445a1939c08d1d12131f036",
+    "W/write/evidence/trap.ledger": "5284f593a58ada213299ef8cc405f93cbd014538dd45ef23d0bab58621758683",
+    "W/write/evidence/trap.levels": "95a017428f334d5a3b84db27169b6d00ace09d4ab28d6461a0c34d20a37681f1",
+    "W/write/evidence/write.ledger": "7de264268296d7694a92c8e30b9b6cc3a0221590cc507addec685748bce5179c",
+    "W/write/evidence/write.levels": "a21181f82425d30716982f0cefa33a7b313fb3515b339d296f4cca06db538fcf"
+  },
+  "sources": {
+    "H/capacity/PROOF.md": {
+      "anchors": {
+        "0.35": 28,
+        "0.70,1.10": 20,
+        "0.93": 31,
+        "0.97": 30,
+        "16 ps": 81,
+        "3 mV": 11,
+        "3.300": 28,
+        "6.213": 28,
+        "64 cells": 7,
+        "90–110 fF": 7,
+        "[10,D]": 15
+      },
+      "sha256": "1fa83b1e00705814ddf28990db7e13dc52a632cd8ade2e18ce7233058ca1fa5e"
+    },
+    "H/check.sh": {
+      "anchors": {
+        "row 1000 30 1.254": 72
+      },
+      "sha256": "d1e054bc7e5cb6660af94a693b348a2ed89450c595999d1981494990fdafc2d0"
+    },
+    "H/delay/Certificate.lean": {
+      "anchors": {
+        "0.970493 < p.h.v t": 19,
+        "Icc 80 D": 10,
+        "Ioo 0.703 1.053636": 17,
+        "p.h.v t < 0.9293": 11
+      },
+      "sha256": "edc02a7ff230b6fb7a8525987c56c4bc84a19e9ed79f3c50f7fc8deea5b00a14"
+    },
+    "H/delay/PROOF.md": {
+      "anchors": {
+        "0 ≤ τ ≤ 1": 21,
+        "0.00016": 62,
+        "0.002185": 292,
+        "0.004179": 304,
+        "0.0045": 82,
+        "0.0350": 117,
+        "0.0363": 117,
+        "0.055": 88,
+        "0.0552": 118,
+        "0.0825": 118,
+        "0.1009": 118,
+        "0.1143": 117,
+        "0.201355": 50,
+        "0.218076": 95,
+        "0.6604": 94,
+        "0.757486": 3,
+        "0.820": 55,
+        "0.823680": 3,
+        "1.407612": 143,
+        "2.251680": 143,
+        "clip(5(1−v), −0.05, 0.05)": 19,
+        "clip(81.25(0.89−v), 0, 3.25)": 20
+      },
+      "sha256": "29bcf299ebe3229702452b97669969bcfffd74a53b27cc59586433ee79207ce9"
+    },
+    "H/read/PROOF.md": {
+      "anchors": {
+        "D=40": 15,
+        "G=25": 16,
+        "N=64": 9,
+        "P=40": 16,
+        "[90,110]": 12
+      },
+      "sha256": "787bb15829621b61142cb01b97bf76d8f8e788944fb62d80abca076eca7dd9aa"
+    },
+    "H/resistive/PROOF.md": {
+      "anchors": {
+        "+30 mV": 211,
+        "0 < R ≤ 20 Ω": 14,
+        "0.00025": 19,
+        "0.003": 19,
+        "0.004175": 174,
+        "0.029396": 172,
+        "0.05 per storage node or 0.10 per line": 19,
+        "0.051468": 171,
+        "0.2 fF": 13,
+        "0.294706": 170,
+        "1 V, 27 °C": 13,
+        "1 µm wide with drawn length 45 nm": 13,
+        "10 ps": 19,
+        "10⁻¹² V": 13,
+        "16 rows and 22.5 fF each": 244,
+        "1–36 rows per tap": 14,
+        "32+32 rows, equal 45 fF": 211,
+        "64 taps one row and 110/64 fF": 236,
+        "D < E ≤ D+4": 20,
+        "[0.98,1] from 10 through D ≥ 80": 20,
+        "[−0.030,0.030]": 13,
+        "b ≤ 0.85": 26,
+        "b ≤ 0.99": 27,
+        "b ≥ 0.89": 28,
+        "b ≥ 1.01": 29,
+        "c ≤ C + 0.7977 n ≤ C + 0.8623 n ≤ min(1.035 c, 82.6)": 16,
+        "c ≥ 70": 14,
+        "g ≥ 40 for at least 40 ps": 20,
+        "p ≤ 0.06": 28,
+        "p ≤ 3.300": 25,
+        "p ≤ −0.04": 29,
+        "p ≥ 0.04": 27,
+        "−0.005": 211,
+        "−0.074212": 173,
+        "−30 mV": 211
+      },
+      "sha256": "65f82abd8f580555ab8bd29ca0f989075f2f6a0f269eb016b468b37ed4a77479"
+    },
+    "H/resistive/src/probe.cpp": {
+      "anchors": {
+        "inside(all[0],-300000000,80000000)": 79,
+        "inside(all[1],-372494000,79314000)": 80,
+        "inside(keep,-227025000,660347221)": 84,
+        "inside(plateau[0],-300000000,-197000000)": 81,
+        "inside(plateau[1],-372494000,-206625000)": 82,
+        "p.id.hi>down(.769066387)": 61
+      },
+      "sha256": "141692e3231c7f517b838d2785ceb3ed0fe8ef014205d10a4262bf5e9a436843"
+    },
+    "W/PROOF.md": {
+      "anchors": {
+        "0.70,1.10": 16,
+        "0.93": 42,
+        "0.97": 42,
+        "30 ps": 16,
+        "4.5 mV": 42,
+        "[0,0.100]": 14,
+        "[0.95,1.05]": 15,
+        "[0.98,1]": 15
+      },
+      "sha256": "1e81f66114ab68eff833d17a61a54b2f88219fb236db571bdde9375246d36708"
+    },
+    "W/margins/PROOF.md": {
+      "anchors": {
+        "0.0045": 73,
+        "0.005": 37,
+        "0.045": 97,
+        "0.30": 75,
+        "160/9": 97,
+        "1–36": 19,
+        "3.45": 20,
+        "32 cells and 50 fF": 19,
+        "55 fF": 20,
+        "±0.05": 20
+      },
+      "sha256": "47384c459bf9312e4aa281c282cdecaec03977c99cda666d095c34cc32be4237"
+    },
+    "W/margins/filters.py": {
+      "anchors": {
+        "Q('.065')": 155,
+        "Q('.2977')": 22
+      },
+      "sha256": "fdb7016a2cd47fe0fb639d56d4b30b9a20cba6b344a7002a43ec0a1b0c94e2ca"
+    },
+    "W/margins/margins.py": {
+      "anchors": {
+        "Q('.03023'), Q('.03022')": 61,
+        "Q('1.08')": 60,
+        "Q('3.45')": 57
+      },
+      "sha256": "e26f35d7c502b0f3a75e06461093972a14ccf0e3172a1c37a6fb01263abdec34"
+    },
+    "W/write/DRIVER.md": {
+      "anchors": {
+        "0.050": 47,
+        "0.10 fC": 3,
+        "10 ps": 3,
+        "100 mS": 7,
+        "3 mV": 3,
+        "3.300 mA": 7,
+        "41 mV": 81,
+        "51 ps": 3,
+        "53 ps": 61,
+        "64 rows": 3,
+        "65 ps": 61,
+        "90–110 fF": 3
+      },
+      "sha256": "a2b9c8b0a2ba808190dae02df28d8cd6b32e9131d567f4d99194545efa37fafa"
+    },
+    "W/write/LAG.md": {
+      "anchors": {
+        "1.08": 1,
+        "10 ps": 5,
+        "114 ps": 6,
+        "2.300 mA": 3,
+        "460 mS": 3,
+        "65 ps": 32,
+        "78 ps": 5,
+        "82 ps": 6
+      },
+      "sha256": "daa0c6805ebb8fb91ca4859e076511988562b156be9c3b6b28ae9881a8d7bc29"
+    },
+    "W/write/PROOF.md": {
+      "anchors": {
+        "+30 mV": 88,
+        "0.25 mV": 23,
+        "0.98 in 10": 88,
+        "16 ps": 29,
+        "320": 3,
+        "[0,1.10]": 27,
+        "−30 mV": 88
+      },
+      "sha256": "87fed10e89aebdba08963f1db941fa914cef1da0860d645a1fed6173a6ac0a11"
+    }
+  }
+}

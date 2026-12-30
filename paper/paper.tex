@@ -1,0 +1,398 @@
+% Compile offline with tectonic -C paper.tex. Figures are native TeX.
+\documentclass[10pt,letterpaper]{article}
+\usepackage[letterpaper,left=0.98in,right=0.98in,top=0.91in,bottom=0.91in,headheight=15pt,headsep=13pt,footskip=25pt]{geometry}
+\usepackage{lmodern,amsmath,booktabs,xcolor,hyperref}
+\definecolor{ink}{HTML}{162F43}
+\definecolor{sea}{HTML}{00665E}
+\definecolor{muted}{HTML}{43596B}
+\definecolor{thin}{HTML}{B9CFD0}
+\definecolor{pale}{HTML}{EAF4F2}
+\definecolor{rust}{HTML}{8D3D1A}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Conditional bounds for multirow SRAM reads with a current-limited bit-line clamp},pdfauthor={dIHlHIb},pdfsubject={Charge bounds for hold, sense and recovery}}
+\DeclareMathSizes{10}{10}{8}{8}
+\DeclareMathSizes{9}{10}{8}{8}
+\DeclareMathSizes{8}{10}{8}{8}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.3pt}
+\linespread{1.04}
+\setlength{\emergencystretch}{1.3em}
+\newcommand{\heading}[1]{\par\vspace{5pt}{\sffamily\bfseries\Large\color{ink}#1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{2pt}{\sffamily\bfseries\color{sea}#1}\enspace}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{ink}#1}}
+\newcommand{\draft}{{\sffamily\bfseries\color{rust}Model only}}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{7pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-14pt\relax}{#1}}\par\endgroup}
+\newcommand{\tight}{\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}}
+\newcommand{\tab}[1]{\par\smallskip{\centering\small\renewcommand{\arraystretch}{1.13}#1\par}\smallskip}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert_1}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\Ohm}{\,\Omega}
+\newcommand{\um}{\ensuremath{\mu}\mathrm{m}}
+\newcommand{\muv}{$\mu$V}
+\newcommand{\pageend}{\par\typeout{PAGE-USED \thepage: \the\pagetotal\space of \the\pagegoal}\newpage}
+\newcommand{\partnamehere}{Design question}
+\newcommand{\topic}[1]{\renewcommand{\partnamehere}{#1}}
+\makeatletter
+\def\ps@srampaper{%
+\def\@oddhead{\vbox{\hbox to \textwidth{\color{sea}\small\sffamily\bfseries SRAM\enspace / \enspace CHARGE CERTIFICATES\hfil\color{muted}\normalfont\small\sffamily\partnamehere}\vskip4pt\color{thin}\hrule height .6pt}}%
+\def\@oddfoot{\hbox to \textwidth{\sffamily\footnotesize\color{muted}Conditional model bounds\quad $\cdot$\quad AI-generated\quad $\cdot$\quad No human review\hfil\bfseries\color{ink}\thepage}}%
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{srampaper}
+\raggedbottom
+% One of the two lines. Geometry in points.
+\newcommand{\circuit}{%
+\par\smallskip\begin{center}\setlength{\unitlength}{1pt}\begin{picture}(460,83)
+\small\sffamily\color{ink}
+\put(2,49){\framebox(90,23){Clamp / restore}}
+\put(92,60){\rule{139pt}{.7pt}}
+\put(231,51){\framebox(44,19){$R$}}
+\put(275,60){\rule{159pt}{.7pt}}
+\put(147,33){\rule{.7pt}{27pt}}\put(349,33){\rule{.7pt}{27pt}}
+\put(145,58){\color{sea}\rule{5pt}{5pt}}\put(347,58){\color{sea}\rule{5pt}{5pt}}
+\put(101,66){\makebox(92,13){\color{sea}\bfseries Head $b_0$}}
+\put(302,66){\makebox(94,13){\color{sea}\bfseries Remote $b_1$}}
+\put(95,9){\framebox(104,24){Local access drains}}
+\put(297,9){\framebox(104,24){Far access drains}}
+\put(21,34){\makebox(51,11){$p$ or $g(1-b_0)$}}
+\put(215,40){\makebox(76,9){$(b_0-b_1)/R$}}
+\put(214,31){\rule{.7pt}{29pt}}\put(206,30){\rule{17pt}{1pt}}\put(206,26){\rule{17pt}{1pt}}
+\put(214,14){\rule{.7pt}{12pt}}\put(208,13){\rule{13pt}{.8pt}}\put(210,10){\rule{9pt}{.8pt}}\put(212,7){\rule{5pt}{.8pt}}
+\put(221,15){$C_0$}
+\put(429,31){\rule{.7pt}{29pt}}\put(421,30){\rule{17pt}{1pt}}\put(421,26){\rule{17pt}{1pt}}
+\put(429,14){\rule{.7pt}{12pt}}\put(423,13){\rule{13pt}{.8pt}}\put(425,10){\rule{9pt}{.8pt}}\put(427,7){\rule{5pt}{.8pt}}
+\put(436,15){$C_1$}
+\end{picture}\par\end{center}}
+\newcommand{\Hrepo}{https://github.com/dIHlHIb/sram-hold-charge-certificate/tree/697f68dbf864b1531eab8fba791ee639aa5974ca}
+\newcommand{\Hfile}{https://github.com/dIHlHIb/sram-hold-charge-certificate/blob/697f68dbf864b1531eab8fba791ee639aa5974ca}
+\newcommand{\Wrepo}{https://github.com/dIHlHIb/sram-write-cycle-device-margins/tree/f958d9c9097e5856738df799c8d2fe1decbb8ebb}
+\newcommand{\Wfile}{https://github.com/dIHlHIb/sram-write-cycle-device-margins/blob/f958d9c9097e5856738df799c8d2fe1decbb8ebb}
+\newcommand{\hrf}[2]{\href{\Hfile/#1}{#2}}
+\newcommand{\wrf}[2]{\href{\Wfile/#1}{#2}}
+\begin{document}
+\tight
+% @opening
+{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont
+Conditional bounds for multirow SRAM reads\newline with a current-limited bit-line clamp\par}
+{\sffamily\color{sea}\bfseries dIHlHIb}\quad{\small\color{muted}Circuit verification \enspace / \enspace Predictive device model}
+
+\sub{Prior work.}\href{https://patents.google.com/patent/EP4116976A1/en}{Dhori et al.} describe simultaneous word lines and selective clamping of a pair when either bit line crosses a threshold. A \href{https://patents.google.com/patent/US12640193B2/en}{related read circuit} clamps against upset and can mirror and integrate current. \href{https://doi.org/10.1109/JSSC.2021.3063719}{Lin et al.} use a cascade mirror to clamp voltage and copy current. \href{https://doi.org/10.1109/TCSI.2021.3058510}{Kneip and Bol} connect cell position and parasitic delay to fixed-time decision errors. Mismatch mattered more in their comparison. \href{https://doi.org/10.1109/JSSC.2016.2515510}{Jeloka et al.} already demonstrate multiple-word AND and NOR with single-ended sensing.
+
+\href{https://doi.org/10.1109/ISOCC50952.2020.9333058}{Jeong and Park} use consecutive short pulses and skewed sensing to avoid disturbance. \href{https://patents.google.com/patent/US12354644B2/en}{Adaptive underdrive} trades access strength for stability. \href{https://doi.org/10.1109/TCSI.2021.3138057}{Spetalnick and Raychowdhury} analyze sensitivity to timing and current errors. Here rows can remain on together at near-full drive. The question is whether one head source can support a distant cluster without masking a lone low, then prepare both ends for another read.
+% @theorem
+\callout{\key{Abstract.} In the matched two-tap model below, select any one to four available rows anew each cycle, even all remote. Under the charge, current and restart hypotheses, every allowed trajectory preserves every stored bit and keeps all taps in $(0.70,1.10)$ V. With the specified feedback, a $3.300$ mA evaluation cap \emph{per line} and links up to $20\Ohm$, observe from $80$ ps through the plateau end. Restore for at least $40$ ps after deselection. The observation is unloaded. The pole result rests on a paper proof and exact arithmetic.}
+
+\sub{Two decisions.}A bit is one if its high node $H$ connects to the first line. Its low node $L$ then connects to the second. Flag each head above $0.950$ V separately. The first flag gives AND, the second NOR. Mixed data give two low flags. A differential comparison alone need not recover them.
+% @results
+\tab{\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Either tap, evaluation}&\multicolumn{2}{c}{Head at observation}&Return\\
+Feedback & min V $>$ & max V $<$ & all $H$ V $>$ & any $L$ V $<$ & error mV\\
+\midrule
+Instantaneous &0.705294&1.051468&0.970604&0.925788&$<4.175$\\
+Fixed delay $\le1$ ps &0.703000&1.053636&0.970493&0.929300&$<4.179$\\
+Current pole $\le2$ ps &0.700&1.100&0.970&0.930&$\le4.5$\\
+\bottomrule
+\end{tabular*}}
+{\small\color{muted}Original intervals. The first two rows use the \hrf{resistive/PROOF.md}{resistive} and \hrf{delay/PROOF.md}{delay} proofs. The last uses the public \wrf{margins/FILTERS.md}{filter comparison} with no widening. The rows describe alternative controllers.\par}
+% @decisions
+For fixed delay the two voltage classes are separated by more than $41.193$ mV. The smaller distance to the decision threshold exceeds $20.493$ mV. The margin beyond the stricter $0.97$ V high target exceeds $0.493$ mV. For the pole we use only the public common targets, giving over $20$ mV on either side. The pole comparison has the least independent verification.
+\sub{Where the count stops.}One permitted five-row input under sustained drive defeats every capped policy with the same charge stores and a continuing solution by $434$ ps. The exclusion concerns the joint voltage guard. Five at $80$ ps remains open. We pair this exclusion with current margins and a separate write contract. We make no priority, measured latency or yield claim.
+
+% @decision
+\sub{A scheduling decision.}Consider a compiler allowed to group four far rows, with matched loads and a $2$ ps pole. If the assembled line bounds widen by $3\%$ while storage bounds hold, the common read targets survive. At $5\%$ this pole test no longer certifies them. A fixed delay through $1$ ps still passes its own test. If signed storage bounds also widen, even $1\%$ exceeds the published phase allowance.
+
+This paper joins the \href{\Hrepo}{read proofs} to the \href{\Wrepo}{current margins and write results}. We also calculate how far the adverse deadline moves when the line bounds change. Throughout, the sample is an ideal voltage test. Receiver offset, input current, clock error and regeneration have no reserved allowance.
+
+{\small\color{rust}\sffamily Proofs, programs and text used AI extensively. No human expert or journal has reviewed this work.\par}
+\pageend
+% @hardware
+\topic{Column and protocol}
+\heading{Which columns and schedules qualify?}
+\key{Cell.} Use cross-coupled CMOS inverters at $1$ V and $27\,^\circ$C with sources and bodies on their respective rails. Each access nMOS has grounded body, storage source, line drain and the shared row gate. All six transistors are $1\,\mu{\rm m}$ wide and $45$ nm long, with $0.2$ fF extra per storage node. Each gate has a separate fixed offset within $\pm30$ mV acting on both current and charge. Use the geometry and real equations of the \hrf{capacity/PROOF.md}{capacity model} and \hrf{read/PROOF.md}{scalar branch rules}, including the pinned PTM high-performance card. No probability law is assumed.
+
+Use continuous quasi-static terminal charges at actual voltages. Take the closed convex hull of joint limiting terminal currents per device, allowing storage voltage errors up to $10^{-12}$ V for currents, even at storage-driven gates. Line and word-line (WL) voltages have no such allowance. Rails, bodies and WL drivers are ideal.
+\circuit
+{\small\color{muted}One of two complementary lines. The row groups agree across lines. Only the head has a source, observer and line disturbance. Shunts include any fixed input capacitance and exclude access drains. No mutual capacitance, remote source or extra charge store is allowed.\par}
+% @load
+\sub{Test each line separately.}Use V, ps, fC, fF, mA, mS and k$\Omega$ in formulas. Link two equipotential taps by $0<R\le0.020$. For $1$--$36$ attached rows $n_i$ per tap, require one common $c$ per line with
+\[
+ 70\le c\le C_i+0.7977n_i\le C_i+0.8623n_i\le\min(1.035c,82.6).
+\]
+With $32$ rows at each tap, equal $45$--$55$ fF shunts pass. Opposite endpoints fail. At $50\pm\delta$ fF the active constraint near balance is $77.5936+\delta\le1.035(75.5264-\delta)$. Thus $0.28$ fF passes and $0.29$ fF fails. Starting balanced at $50$ fF, adding capacitance only at the head allows $0.576224$ fF. Failure here rejects the test alone.
+% @clock
+\sub{Time from release.}Start with all WLs off. Each selected WL independently moves continuously in $[0,1]$ V and stays in $[0.98,1]$ throughout $[10,D]$, $D\ge80$ without upper limit. All are zero again at $E$, $D<E\le D+4$. Retain selection labels through $E$. Other WLs stay off. Include launch skew and both edges in these times. No slew limit applies. Data remain fixed across reads. Choose distinct rows at each release, allowing reselection.
+\tab{\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllll@{}}
+\toprule
+One schedule (ps)&Rise&Plateau and strobe&Fall&Restore\\
+\midrule
+Release at $0$&$0$--$10$&$10$--$84$, observe $80$--$84$&$84$--$88$&$88$--$128$\\
+\bottomrule
+\end{tabular*}}
+% @law
+\sub{Evaluation.}For cap $M=3.300$ mA, use the following command at head voltage $b$,
+\[
+ C(b)=\clip_{[-0.05,0.05]}(5(1-b))+
+       \clip_{[0,M-0.05]}\big((M-0.05)(0.89-b)/0.04\big).
+\]
+Take $p=C(b_0)$, evaluate it at $b_0(t-\tau)$ with $0\le\tau\le1$, or filter the command by $T\dot p+p=C(b_0)$ with $0<T\le2$. Fix the parameter per evaluation and line. Delay uses constant initial voltage history then actual history. A pole needs $\abs{p(0)}\le0.05$ mA at every launch. Reset must be supplied. No combined delay and lag.
+% @envelope
+For instantaneous drive only, any bounded source measurable in time and continuous in head voltage also works if $p\le M$ everywhere in the guard, $p=M$ below or at $0.85$ V, $p\ge0.04$ below or at $0.99$ V, $p\le0.06$ above or at $0.89$ V and $p\le-0.04$ above or at $1.01$ V.
+% @restore
+\sub{At cutoff.}At $E$ disconnect evaluation immediately without charge injection. Keep all WLs off and apply $g(t)(1-b_0)$ with bounded measurable $g\ge40$ for at least $40$ ps. The cap ends here. Even $40$ mS calls for $11.904$ mA at a hypothetical $0.7024$ V.
+
+% @scale
+The $2$ ps pole alone implies a corner near $79.6$ GHz. Through $80$ ps at most $264$ fC of positive charge comes from each evaluation clamp. Neither figure accounts for WL energy or restoration.
+\pageend
+% @inputs
+\topic{Device evidence}
+\heading{From a stored bit to bounds on line current}
+At first release put storage within $0.25$ mV of the intended rails and every tap within $3$ mV of $1$ V. Later launches need the ready set below and tap error at most $4.5$ mV. For each storage node and each line head take a locally integrable signed input $u$, zero before first launch. At every real $t$ require
+\[
+ \int_{t-10}^t\abs{u(s)}\dd s\le B,\qquad B=0.05\ \text{fC per node},\qquad B=0.10\ \text{fC per head}.
+\]
+Windows cross every edge and release. Inputs can correlate and have unbounded peaks. Impulses are excluded. Retain the running excess
+\[
+ A(t)=\max_{0\le s\le t}\int_s^t(\abs{u(r)}-B/10)\dd r .
+\]
+Whole windows contribute at most zero and a remainder at most $B$. Subtracting the running minimum from an absolutely continuous primitive gives an absolutely continuous $A$ in $[0,B]$, with $\dot A\ge\abs u-B/10$ almost everywhere. This charges a burst only once on any interval.
+% @faces
+\sub{Storage.}Write $z=(-\Delta Q_H,\Delta Q_L)$ for signed total storage charges relative to the rail state. Use actual offsets for inverter references and an access source at its rail with line high and effective gate zero. Write $\dot z=F+u$ with the high injection sign reversed. For each listed face normal $q$ of unit one-norm maintain
+\[
+ q\cdot z-\sum_i\abs{q_i}A_i<K_q,\qquad
+ \sup q\cdot F+0.005-\dot K_q<0\quad\text{on possible contact tiles}.
+\]
+The \hrf{capacity/evidence/levels.csv}{levels} and \hrf{capacity/evidence/coverage.txt}{coverage} use $32$ faces and $17$ nested levels. The initial box is inside the innermost ready set. On selection enlarge to the outer set. After deselection contract over $16$ linear one-ps steps. Unselected ready rows stay ready. Up to first contact, exclude a tile only if one projected lower bound exceeds the largest compatible level plus its history allowance. At first equality every remaining closed tile accumulating from the left passes the contact test. Finiteness gives strict decrease immediately before equality, impossible by integration. Retained tiles exclude chart exit and bound storage error by $0.35$ V while both lines are guarded. This relies on the full device audit.
+% @loadflow
+\sub{Selected low.}Let $I,I_s$ enter its access drain and source, and $f$ be inverter flow into $L$. Since $F_L=f-I_s$, the expression $I-aF_L=(1-a)I+a(I+I_s-f)$ cancels a common channel term. Two \hrf{capacity/evidence/ports.csv}{joint bounds} in mA are
+\begin{align*}
+ I-0.514F_L-0.166F_H&\le0.769066387 &&(b\le0.85),\\
+ I-0.522F_L&\ge0.531360803 &&(\text{plateau}).
+\end{align*}
+Put $P=0.514z_L+0.166z_H$ and $\psi=\min(P,0.6604)$. In the first domain $I$ exceeding the displayed ceiling forces $P\le0.660347221$ by the \hrf{resistive/src/probe.cpp}{extra probe}. Thus the flat branch can use raw $I$. At the kink $\dot P=0$ almost everywhere on the level set. Over length $h$ in the respective domains,
+\begin{align*}
+ \int I\dd t&\le0.772467h+\Delta(\psi+0.514A_L+0.166A_H),\\
+ \int I\dd t&\ge0.52875h-0.842 .
+\end{align*}
+The upper rate pays $0.005(0.514+0.166)$ for history. The lower rate subtracts $0.005(0.522)$ and the endpoint cost covers $0.522(1.191350479+0.370557001+0.05)$ fC. The probe also supplies selected drain residuals. The current table alone cannot justify the clipping or the charge widths.
+% @hold
+\sub{Different task.}With WL fixed off, continuous lines in $[0,1]$ V and the same rail start, the \hrf{PROOF.md}{hold proof} at $1$ V and $\pm30$ mV permits $1.254$ fC per storage node per sliding $10$ ps. It proves separation at half supply using exponentially weighted histories. Lean assumes a row certificate. The numerical hold budget comes from the interval program. It gives no read strobe.
+\pageend
+% @balance
+\topic{Fixed delay / protecting a cluster}
+\heading{Why count the last charge excursion?}
+For each line let $P_i$ now be total tap charge including nonlinear drains, $I_i$ its conductive draw and $w=(b_0-b_1)/R$. With head disturbance $u$,
+\[
+ \dot P_0=p-I_0+u-w,\qquad \dot P_1=w-I_1 .
+\]
+Let $H_i(b)$ contain shunt charge, idle drains evaluated at rail sources and $0.820b$ per selected drain. Secant slopes lie in $[c,\gamma c]$ with $\gamma=1.035$. Extend linearly for comparisons. Bound $P_i-H_i(b_i)$ in $[e_i^-,e_i^+]$. For $k_i$ selected terminals at tap $i$ and head indicator $a_i$, set
+\[
+ H_i(\ell_i)=P_i-e_i^+-A_i,\quad H_i(U_i)=P_i-e_i^-+A_i,\quad
+ B_i=0.00016+0.452k_i+0.10a_i .
+\]
+Use zero remote history. Then $\ell_i\le b_i\le U_i$ and each one-sided distance costs at most $B_i/c$. Comparing both inverses may cost two histories. These equations use endpoints only, so a WL need not have a derivative.
+% @gap
+\sub{Bound the wire current indirectly.}On an excursion of $\ell_0-U_1$ above a candidate limit $d$, the wire carries at least $d/R$. If the head forcing is at most $a$ and remote draw at most $b$, the gap increment per unit time is at most $\alpha(a-d/R)+\beta(b-d/R)$ with inverse secants in $[1/(\gamma c),1/c]$. Thus take
+\[
+ d=\max\{0.009,\ R(\gamma\max(a,b)+\min(a,b))/(1+\gamma)\}.
+\]
+This covers launch and forbids growth above $d$. Reverse the roles for the opposite direction. With $i(k)=1.335178k+0.000402(36-k)$, the forcing pairs are
+$(3.31+0.000507k_0,i(k_1))$ and $(0.000507k_1,i(k_0)+0.06)$.
+% @comp
+\sub{Pay for storage once.}Use drops $x_i=1-b_i$, curves $h_i(x)=-H_i(1-x)$ and raw charges $-H_i(U_i)$. Subtract $\psi+0.514A_L+0.166A_H+0.218076$ per selected low to form $Y_i$. Negative-axis storage faces make each cost nonnegative. Adding the maximum cost to the drain width gives
+\[
+ 0\le h_i(x_i)-Y_i\le0.00016+1.365k_i+0.10a_i .
+\]
+While both drops are at least $0.15$, the sum $S=Y_0+Y_1$ has rate at most $3.127204-p$ since the wire cancels. With all four selected rows remote only the remote drop condition is needed.
+% @debt
+\sub{Last crossing.}Set $K=h_0(0.15)+h_1(0.15+a)$. Use $a$ to bound $x_1-x_0$ with the remote voltage replaced by $U_1$, and $b$ for the reverse with $U_0$. Thus $a$ pays only the head width and $b$ only the remote width. For the table rows take $b=0.0350,0.0552$ respectively. Since $a>\gamma b$, a remote drop at most $0.15$ leaves a raw deficit of at least $70(a-\gamma b)$. The two raw inequalities therefore force both drop conditions at $S>K$. \par At the last $S(s)=K$ before a proposed violation, a look back by $u\in[0,1]$ gives $b_0(s-u)\le0.85+Lu/140$, using the local constants below ($L$ here denotes a rate bound). Indeed the raw sum is at most $h_0(x_0)+h_1(x_0+a)$, losing at least $2c$ times any head shortfall. Use the raw rate except in the remote case, where a remote threshold visit in that ps would leave a deficit of at least $3.65925$ fC, more than could be regained even with the adjusted rate. Launch is too far below $K$ to reach it in the first ps.
+\tab{\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Placement&$a$ (V)&$L$ (mA)&Excess $<$ (fC)&Required at $0.703$ V $\ge$ (fC)\\
+\midrule
+Four remote&0.0885&3.178&0.757486&0.823680\\
+All others&0.0815&5.430&1.407612&2.251680\\
+\bottomrule
+\end{tabular*}}
+For $\lambda=81.25L/140$ and $\mu=3.300-3.127204$, integrate the positive part of $\lambda(1-u)-\mu$ over the first ps after $s$. Full supply follows while the excursion lasts. The excess is at most $(\lambda-\mu)^2/(2\lambda)$. Secants and the two gap bounds give the larger required charge (\hrf{delay/PROOF.md}{delay proof}). No switch count enters.
+
+% @bank
+For example, with four remote rows the actual forward and reverse voltage differences cost at most $0.1143$ and $0.0363$ V, paying both widths. At remote exit the required excess is at least
+\[
+  70[(0.147-0.1143)+(0.147-0.0885)]-5.56032=0.823680\ {\rm fC}.
+\]
+The deduction pays both compensated widths. At head exit use $0.147$ and $0.147-0.0363-0.0885$. For a negative difference use the larger slope multiplier $\gamma$. The same calculation for the other placements uses $0.1009$ and $0.0825$ V.
+\pageend
+% @pair
+\topic{Fixed delay / flags and restart}
+\heading{A valid observation and a valid next launch}
+\sub{A comparison used in both phases.}For either signed deviation $x_i$ from the rail, take increasing signed curves $h_i$ with the same slope bounds. Take continuous $x_i,r_i$. Suppose $-B_i\le Y_i-h_i(x_i)\le0$ and $y_i=Y_i-h_i(r_i)$ is absolutely continuous. Start $x_i\le r_i$ and assume on a left neighborhood of each relevant contact with $x_i\ge r_i$,
+\[
+ \dot y_i\le D_i-(x_i-x_j)/R\ \text{a.e.},\quad j\ne i,\quad D_0+D_1<0 .
+\]
+Include reference motion in $D_i$. For constant allowances use
+\[
+ d=\gamma(B_0+B_1)/2>0,\quad r_1-r_0=w=[R(D_1-D_0)+(B_0-B_1)/c]/2,\quad e_i=(d+B_i)/c.
+\]
+At first contact of $y_0+y_1$ with $d$, both terms are nonnegative and wire currents cancel. At first contact of $y_i$ with $d$, $y_j\le0$. Hence $x_i\ge r_i+d/(\gamma c)$ and $x_j\le r_j+B_j/c$. Outflow exceeds $D_i$ by at least $-(D_0+D_1)/2$. Continuity gives strict decrease just before contact in either case, including ties. Thus $x_i<r_i+e_i$. This proof uses actual absolutely continuous corrected charges. A continuous abstract history satisfying only an increment inequality may have singular variation.
+% @shift
+\sub{Rise and all highs.}For sign $\sigma$ add $\sigma\int_{t-\tau}^t k(b_0(r))\dd r-0.05\tau$ to the head charge, where $k$ is the small clipped term. At cost at most $0.10$ fC the delayed keeper becomes instantaneous in the balance. For a rise, an old boost at an active head would require an inverse-charge gain of at least $4.82097$ fC in one ps, exceeding the $3.312028$ fC available. For all highs, boost only helps. At observation the plateau improves the head width by $0.277$ fC per high. The \hrf{delay/PROOF.md}{pair tests} cover every split by evaluating affine pieces at the corners in $1/c,R$.
+% @low
+\sub{One low can be enough.}On the plateau use the tighter lower inverse $\ell_0^p$ from the plateau residual ceiling. Set $Q=H_0(\ell_0^p)-H_0(0.89)$ and $Z=Q+H_1(U_1)-H_1(0.89)$. If $Q$ stays positive from $11$ ps to observation, boost is off from $12$ ps. The signal bound forces at least $30.795096$ fC loss. A final head at or above $0.9293$ V allows at most $30.6458072$ fC. This branch eliminates a case and supplies no witness.
+
+Otherwise $Q\le0$ at observation suffices, or start at its last zero. On the positive suffix, with delayed boost $J$, head low count $m$ and $\rho=cR$,
+\[
+ \rho\dot Q\le\rho(0.062028-0.201355m+J)+\max(0,Z)-2Q/\gamma .
+\]
+The bound follows by taking the appropriate secant at each end. The \hrf{delay/PROOF.md}{delay enclosure} bounds old boost using both the head and total charge gaps. Start the search at $11$ ps to keep the preceding ps on plateau. In bounding $Z$ at a zero one must pay for both head histories when passing from the lower plateau inverse to the upper inverse. The grid covers $5\times13\times56$ count, resistance-time and deficit boxes. Each of $24$ steps bounds the interior by a constant barrier or a chord to any partial endpoint. Beyond one ps boost is off. Including residuals, the rise above $0.89$ V is below $39.3$ mV.
+% @chord
+To see why the grid covers continuous time, on one step bound the right side at a starting ceiling $X$ by $L$ throughout the step. Put $u=2/\gamma$ and let $h$ be the step length. Take $\delta\ge0$ with
+\[
+ L\le\max(u,\rho/h+u/2)\delta .
+\]
+If the first term dominates, use the constant barrier $X+\delta$. Otherwise join $X$ to $X+\delta$ at any elapsed time $a\in(0,h]$. A solution finishing above that chord would have a last contact. Its average thereafter is at least $X+\delta/2$, so its average slope is at most $\delta/h$, no greater than the chord slope. This excludes even an interior crossing above the ceiling.
+% @handoff
+\sub{Return.}On either sign use off widths $(0.10058,0.00058)$ and rates $(-0.028,0.022)$. Absolute off draw per tap is at most $0.0217124$ mA. At $0.0015$ V error the head restores at least $0.060$ mA. First fix $r_0$ at $0.297$ for drop or $0.055$ for rise. Since $w>0$ and $\max(e_0,w+e_1)<0.002185$, both guards persist. Then take $v=0.297e^{-0.16t}$ from cutoff, $r_0=0.0015+v$ and $r_1=r_0+w+18Rv$. The shift transfers $18v$ of rate to the remote tap. Motion costs at most $82.6(0.16)(1+18R)v<18v$ there and less than $22v$ at the head. Both taps lie within $4.5$ mV from $39$ ps and below $4.179$ mV error from $40$ ps, including every later endpoint. This supplies the full ps of prehistory before relaunch. 
+% @filterreturn
+\sub{Separate filtered return.}The \wrf{margins/filters.py}{widening calculation} uses its own off widths and current costs. Its drop test uses $0.2977$ V and its rise test $0.065$ V. It first checks a fixed-reference guard and then both signed moving bounds by the last ps before release. For a pole, this supplies the voltages alone. Resetting the current remains a separate requirement.
+\pageend
+% @widen
+\topic{Read margins}
+\heading{How much may the current bounds change?}
+\key{Perturb the assembled bounds.} For every line-current interval $[l,h]$ take $[l-w|l|,h+w|h|]$, $w\ge0$, simultaneously. Include raw draws, joint supports and the current ceiling on the charge-defined clipped set. Hold the charges, controls, coefficients, disturbance budgets and storage proof fixed. Independent gains on individual transistor currents need not preserve the cancellations. Recompute comparisons before rounding. Some original printed constants have no spare rounding room.
+% @margins
+\tab{\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrl@{}}
+\toprule
+Line&Selection or law&Cap (mA)&Sense / restore (ps)&Limit (\%)& &Binding test\\
+\midrule
+Lumped&up to $4$ or mixed $5$&3.300&50 / 24&5.677404&&source\\
+Lumped&up to $8$&6.213&50 / 24&0.012357&&source\\
+Lumped&mixed $9$&6.213&51 / 25&0.012357&&source\\
+Two taps&instantaneous&3.300&80 / 40&5.135073&&keeper\\
+Two taps&delay $\le1$ ps&3.300&80 / 40&5.567929&&source\\
+Two taps&pole $\le1.08$ ps&3.300&80 / 40&5.567929&&source\\
+Two taps&pole $\le2$ ps&3.300&80 / 40&3.022030&&remote drop\\
+\midrule
+Lumped&up to $4$&3.45&50 / 24&10.515522&&source\\
+Lumped&up to $8$&6.85&55 / 25&10.328085&&source\\
+Two taps, fixed load&instantaneous&3.45&90 / 40&10.515522&&source\\
+Two taps, fixed load&delay or pole&3.45&80 / 40&10.515522&&source\\
+\bottomrule
+\end{tabular*}}
+% @marginrules
+{\small\color{muted}All two-tap rows cover one through four. Mixed means both data values occur. Percentages truncate the open limits downward. Use $100w$ strictly below the entry or consult the \wrf{margins/results/margins.csv}{exact fractions}. The last four rows use higher caps. The bottom two rows use $32+32$ rows with equal $50$ fF shunts for instantaneous drive or $55$ fF for delay through $1$ ps or pole through $2$ ps.\par}
+Lumped lines have $64$ rows, $90$--$110$ fF external per line and return within $3$ mV. Use the listed cap, keep $D$ at or beyond the sense time and restore at $40$ mS or more. Instantaneous tests allow the broader \hrf{capacity/PROOF.md}{current envelope}. All rows guarantee the open guard, all highs above $0.97$ V, any low below $0.93$ V, and readiness by the listed time. The tighter original voltages need not survive. The keeper comparison differs between controllers. The limits describe the proofs.\par
+% @source
+For four lumped rows the source inequality is $3.123978948+3.100378948w<3.300$ mA. Only the constant term includes noise and history costs. This gives the first limit. For the lumped and filtered rows limited solely by source current, the \wrf{margins/PROOF.md}{suffix proof} even permits equality at the exact fraction since the transient charge test stays strict.
+% @pole
+\sub{What supports the pole rows?}The \wrf{margins/FILTERS.md}{public proof} scales time and charge by $70/c$, preserving current. It bounds the deficit $e=M-p$ as a piecewise linear function of distance to a full-command crossing. Each segment tests both command and rate bounds. On the final excursion a crossing deficit at most $P$ and steady surplus $\mu$ permit at most
+\[
+ T'\int_0^\infty\max(0,P e^{-s}-\mu)\dd s
+\]
+of scaled charge, where $T'$ is the scaled pole. Compare with the charge needed at exit. For the longer pole, freeze approach bounds at the upper widening knot. The integral is convex in the affine surplus. A chord between rational upper estimates at $w=0.03022$ and $0.03023$ dominates it. The limiting box has four remote rows. A separate last-crossing calculation bounds lingering boost at observation. This certificate assumes immediate cutoff and the launch condition. Its bounds do not come from the fixed-delay theorem.
+% @storagecost
+\sub{When storage changes too.}Widen each signed face projection as well. For inward slack $d$ and maximum contraction speed $s$ in a phase, require $d>w(d+0.005+s)$. The third recovery step limits the \wrf{margins/PROOF.md}{phase summary} to just over $0.026569$ percent for positive reads. Use the smaller of this and the line limit. For a common gain on device currents within $\pm10\%$, the redesigned rows can reduce node noise to $0.045$ fC per window and stretch recovery steps by $10/9$. Then both drift costs scale by $0.9$. This assumes the same charge law and gives no adverse deadline.
+\pageend
+% @cut
+\topic{Converse and deadlines}
+\heading{When more time rules out a row count}
+On a guarded interval of length $h$, consider a set of taps with nonnegative effective capacitances summing to at most $C^+$. Count shunts and idle drain secants at fixed sources here. For a voltage drop the shunt charge released equals integrated draw minus supply plus \emph{final minus initial} drain charge. Include selected drain changes and both idle endpoint corrections in net draw. Suppose this draw is at least $Lh-A$ and local supply at most $Mh$. With guard width $V_g$ and total boundary conductance $G$, conservation requires
+\[
+                  h(L-M-V_gG)\le V_g C^++A .
+\]
+Internal wires cancel. Each crossing wire imports at most its conductance times $V_g$ per unit time. Each voltage drop is at most $V_g$, even for a rising tap. This cut is independent of how the controller chooses the current.
+% @adverse
+\sub{One input, all capped policies.}Start at the rails with $32+32$ cells and $45$ fF per half on both lines. Select unanimous data. On each selected cell set both inverter offsets at $H$ to $-30$ mV, those at $L$ and both access offsets to $+30$ mV. Ramp WL linearly to $1$ V by $10$ ps and hold. Apply $-0.005$ mA to both \emph{signed} storage coordinates of each selected cell in evaluation. Except for the loaded-head withdrawal below use zero other disturbances. All sliding budgets hold.
+
+If both lines remain in the closed guard, the \hrf{capacity/PROOF.md}{fast storage contraction} over the next $16$ ps gives $I-0.516F_L-0.116F_H\ge0.686815713$ mA from $26$ ps. Substitution of $F=\dot z-u$ makes the negative injections \emph{increase} draw. For $k$ lows, $n$ idle, shunt sum $C$, local withdrawal $w_u$ and $h=D-26$, the \hrf{resistive/PROOF.md}{cut inputs} give
+\begin{align*}
+ L&=k(0.686815713+0.005\cdot0.632)+0.000000035n+w_u,\\
+ B=V_gC^++A&=0.40(C+0.862240186n)+1.748399028944k+2n(0.055000001)(0.000037665).
+\end{align*}
+The coefficient of $k$ pays the low drain span plus the two weighted storage spans.
+% @cases
+\tab{\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Cut $(k,n)$ & $w_u$ & $M+V_gG$ & $L$ (mA)&$D$ (ps)&Excess $>$ (fC)&Limit (\%)\\
+\midrule
+Whole $(5,59)$&0.010&3.300&3.459880630&434&0.140189&0.010005\\
+Lumped $(9,55)$&0.010&6.213&6.219783342&10450&0.004453&0.000006912\\
+Far $(4,28)$&0&2.500&2.759903832&160&0.176311&0.047893\\
+\bottomrule
+\end{tabular*}}
+{\small\color{muted}Excess is $h(L-M-V_gG)-B$. Same downward convention for the widening limits. The lumped case has the same stimulus with $90$ fF on each line. The remote case puts all four at the far tap with $160\Ohm$ and allows unlimited head drive.\par}
+% @deadline
+\sub{How fragile is the deadline?}For five rows the wire cancels. Under line widening alone, retain the fast storage restriction and the same charges. Widen the fast and idle floors, leaving the specified injections fixed. The deficit becomes $\Delta=0.159880630-3.434080630w$ mA. For $\Delta>0$ the first integer ps giving a strict contradiction is
+\[
+                  D=27+\lfloor B/\Delta\rfloor .
+\]
+At $w=1\%$ this gives $545$ ps. At $3\%$ it gives $1171$ ps, while the four-row pole test still passes. At $5\%$ this particular deficit disappears. Each exclusion needs locally integrable policy currents, a continuing solution and no extra reservoir. It implies neither a flip nor an incorrect flag.
+% @necessary
+\sub{Necessary current.}For four rows the whole-line test requires $M>1.590$ mA through $80$ ps and $M\ge2.769904952$ mA for unlimited drive. The remote test eventually excludes $R>0.40/2.759903832$ k$\Omega$. These lower bounds use original intervals. The sharp cap and wire boundary remain open.
+% @cutexample
+\callout{\key{A change in the decision.} At $3\%$ the five-row deficit is $0.0568582111$ mA against a reserve below $65.092$ fC. The contradiction fails at $1170$ ps and holds one ps later, with over $0.01154$ fC to spare. Four remains the largest uniform count across the matched class for unlimited plateaus under these joint hypotheses. This uses a lower bound on a specified adverse input in addition to the positive read assumptions. It gives no safe pulse width for five rows.}
+\pageend
+% @write
+\topic{Separate write contract}
+\heading{Writing one bit while preserving the others}
+\setlength{\parskip}{2pt}
+\key{At the cell.} Keep the comparison cell, initial storage box, offsets and sliding node budgets. Start with all WLs off. Use continuous drain voltages throughout. Allow $[0,1.10]$ V while off in the written column. Establish $0$--$100$ mV at the intended low drain and $950$--$1050$ mV at the intended high drain before enabling one row. Hold both bands through its fall. Give the WL a continuous $30$ ps in $[0.98,1]$ V, with continuous edges in $[0,1]$ V. The opposite bit flips by that deadline. An equal bit remains correct. Other WLs stay off.
+
+For this \wrf{write/PROOF.md}{prescribed-voltage statement} fix the written column. Keep other columns inside the read guard, initially within $3$ mV of the rail, and give them at least $16$ ps off between pulses. Their original bits survive. Changing columns uses the stronger handoff below.
+% @bands
+\tab{\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Storage orientation and interval&High $\ge$ (mV)&Low $\le$ (mV)\\
+\midrule
+Target after $30$ ps and through the plateau&680&180\\
+Target through fall and idle, other rows of written column&550&290\\
+Half-selected during the pulse with the finite drivers&610&400\\
+\bottomrule
+\end{tabular*}}
+% @writeproof
+\sub{Why new enclosures?}Read bounds exclude the low write drain. New tiles enclose switching, signed flows, off currents and inverse slopes. Physical charges and absolute histories persist across bit changes. Use $24$ directions. A symmetric outer set accepts either orientation. In $30$ one-ps steps, levels contract inside a set preserving the target. The static final plateau test gives the stronger first row above. The checks retain at least $50$ nA of inward slack after noise and level motion.
+
+From the opposite initial rail box, reaching $H\ge0.5$ and $L\le0.5$ V together takes at least $2.520$ ps. Sum the charge width divided by the speed ceiling over successive \wrf{write/evidence/write.ledger}{bands} of the corrected charge difference. This clock includes setup and gives no minimum plateau length.
+% @drivers
+\sub{From a command.}Use any finite array of $64$-row equipotential columns, $90$--$110$ fF external per line, initially within $3$ mV of $1$ V, and $0.10$ fC per line per sliding $10$ ps. Give each line a bidirectional command $\clip_{[-J,J]}(g(v-b))$, targeting $50$ mV on the written low side and $1$ V everywhere else. Use ideal shared WLs, one addressed cell and no other coupling. Keep the command through the fall, then set all targets to $1$ V with all WLs off.
+\tab{\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Driver&$g$ (mS)&$J$ (mA)&Setup first / later&Valid first / later&Recharge\\
+\midrule
+\wrf{write/DRIVER.md}{Instantaneous}&100&3.300&51 / 53&91 / 93&65\\
+\wrf{write/LAG.md}{First-order through $1.08$ ps}&460&2.300&78 / 82&118 / 122&114\\
+\bottomrule
+\end{tabular*}}
+{\small\color{muted}Times in ps. Validity includes all-off setup, a $10$ ps rise allowance and the plateau. Add fall and recharge before changing address or data.\par}
+% @reuse
+For lag keep current continuous across switches, initially within the cap. Fix one time constant per line. Integrating adds at most $2JT\le4.968$ fC once per comparison interval. For instantaneous drive the final recharge test has just over $0.001374$ fC spare. Half-selected cells use six steps to reach the preserving set and another $55$ ps to reach idle. For lag the return proof uses a late visit to the central band between $65$ and $114$ ps. It carries the actual state into setup. The line proof designates the next row in that interval. Charges and histories persist.\par
+% @writecost
+During instantaneous recharge a visit within $33$ mV of the rail leaves $8$ mV of outward travel before the $41$ mV relaunch bound. The free-port ledger gives the spare charge in fC as
+\[
+ 0.008(140.392377)-(0.980355+0.034061+0.00734832+0.10)=0.001374696 .
+\]
+Drain span, idle motion and noise use this budget. The launch box does not suffice for a read.
+% @trap
+\sub{A nonwrite.}With a fixed $320$ mV low against $1$ V, WL at $0.98$ V and no noise, one \wrf{write/PROOF.md}{allowed offset corner} preserves the old high at or above $650$ mV and old low at or below $270$ mV for arbitrary plateau length. Start at the rails, use the old high on the lowered line and use $-30$ mV offsets on both its inverter devices and both access gates, $+30$ mV on the opposite inverter. Set the lines with WL off. Raise WL linearly in $10$ ps and lower it in $4$ ps after the plateau. The voltage boundary remains open. Resistive writes, $2$ ps write lag and alternating reads and writes remain open.
+\pageend
+% @baseline
+\setlength{\parskip}{3pt}
+\topic{Proof boundary and limits}
+\heading{What the evidence can establish}
+\sub{A separate floating-line baseline.}Use the \hrf{read/PROOF.md}{single-row protocol} with $64$ cells, $90$--$110$ fF external per line, no evaluation source, $D=40$ ps and at least $25$ mS restore for $40$ ps. Its high-side minus low-side signal is at least $50.322$ mV on $[29,40]$ ps and $69.205$ mV on $[35,40]$ ps. For each window count the bound increases. Test $29$ ps with three packets and the right limit at $30$ ps with four. For the \hrf{read/PROOF.md}{slow input in Sec.~7}, bound edge feedthrough to $10$ ps and add plateau current and endpoint terms through $22$ ps. The upper bound is then $16036717/320800$ mV, below $49.990$ mV.
+% @scope
+\sub{Where the formal results end.}The \hrf{delay/Certificate.lean}{fixed-delay Lean theorem} covers one line on a supplied evaluation path, both guard directions and both readouts, including the low grid. The instantaneous \href{\Hrepo/resistive/lean}{resistive development} applies the lower comparison to paths and checks scalar tests and conditional balance exclusions. For \href{\Hrepo/capacity}{lumped lines}, Lean proves repeated lower bounds and conditional exclusions. The upper guard, sensing and adverse input reduction are on paper. The floating-line Lean proof assumes local comparisons and needs a paper link to actual voltages. The \href{\Wrepo/write}{write proofs} check conditional storage implications, ledger tests and driver inequalities. The pole, margins and moving deadlines rely on paper proofs and exact arithmetic. No formal theorem here derives the device intervals or constructs a circuit.
+
+\sub{Closing the loop on paper.}For a first contact at $t$ during evaluation use the closed prefix with plateau end $\min(D,t)$. During restore exclude both exits before proving return. Iterate with actual charges and histories. Cycle times cannot accumulate. The device slope tests give positive strict diagonal dominance before tile exclusions. Summing drains at a tap preserves it. Integrating the row of greatest voltage change on a segment yields an inverse Lipschitz bound. Interior inversion persists locally as controls vary. Compact convex current sets, upper semicontinuity in state, time measurability and integrable bounds give local solutions in charge coordinates. Advance delay by known history intervals or include the pole state. Endpoint limits and the strict bounds permit continuation in the specified model. No uniqueness is needed.
+% @limits
+\sub{Limits.}The predictive \href{https://doi.org/10.1109/TED.2006.884077}{PTM lineage} and Berkeley BSIM formulas supply a comparison law. Trust includes transcription, the external card, interval coverage, elementary-function enclosures and binary arithmetic. No foundry, simulator, silicon or yield claim follows. \href{https://doi.org/10.1109/JSSC.2017.2782087}{Weighted pulses} and \href{https://doi.org/10.1109/TCSI.2019.2928043}{dual-split product sums} serve different objectives. \href{https://mason.gmu.edu/~spudukot/Files/TCAD14.pdf}{Song et al.} already use SRAM reachability under variation, \href{https://www.cecs.uci.edu/~papers/iccad08/PDFs/Papers/05C.1.pdf}{Dong et al.} study dynamic margins, and \href{https://www.eecg.utoronto.ca/~najm/papers/iccad17-mohammad.pdf}{Fawaz and Najm} bound transient grid droop.
+
+\hrf{resistive/PROOF.md}{More taps} require new analysis. With four taps, $16$ rows and $22.5$ fF each, clustering all four selections on the second tap obstructs a particular static test with equal links and independent boxes. On a $64$-tap path with one row and $110/64$ fF each, start at the rails without noise. While guarded the last high drain loses at least $0.176268158$ fC on a full WL rise. Even at $1.10$ V the shunt absorbs only $0.171875$ fC. With bounded draw and wire outflow, any positive final resistance admits an allowed ramp too fast to remove the remaining $0.004393158$ fC. This relies on unrestricted slew.
+% @validation
+\sub{Conclusion.}Under the stated device, timing and restart assumptions, the model certifies four rows even at the far tap. The five-row exclusion requires sustained drive, unchanged charge stores and continuation. Five at the first observation remains open.
+
+\callout{\key{One falsification test.} Use a licensed $32+32$ column at $20\Ohm$ after layout, with matched loads, drivers and receiver. Fix corner, shunts and head boundary. Follow four far lows by a mixed read with one far low on that line using $84/88/128$ ps for plateau end, cutoff and next release. Retain state. Replay the $2$ ps pole from measured launch current and observed head voltage, switching to declared restore at cutoff. Measure both taps and storage. Integrate the absolute difference between delivered and modeled head current across switches. Include kickback, tails and disturbances. Count shunts once. Reject if any sliding $10$ ps exceeds $0.10$ fC beyond numerical uncertainty. Refine the time step. Check launch, cap, storage, guards, flags and return. A pass cannot establish yield.}
+% @credits
+{\small\color{muted}Independent AI checks re-derived parts of the underlying arguments. No human has reviewed this paper. Run \mbox{\texttt{python3 check.py}} for the numerical audit and source pins.\par}
+\end{document}
