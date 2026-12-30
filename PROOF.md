@@ -221,7 +221,9 @@ it measures that step, not a distance to failure. The audit takes `Z_T`, `F_T`
 and the faces from the checker, so it does not test the enclosures themselves.
 
 `lean/` proves the logical step of sections 5 to 7 as a conditional theorem, for
-continuous node voltages: existence of a solution and jumps of the bit lines are
+continuous node voltages. The row theorems start in the 0.25 mV square. To use
+the larger rectangle I, supply chart membership and strict initial faces from
+section 4 to the general tile theorem. Existence and bit-line jumps are
 argued only here. No run of the checker is turned into a Lean certificate. The
 interval evaluation of the device law is **not** in Lean; its results enter as
 hypotheses.

@@ -70,7 +70,7 @@ evaluation is supposed to deliver, taken as hypotheses.
 
 | | |
 |---|---|
-| **Lean proves** (`lean/`) | *if* a row's certificate conditions hold and there is a solution with continuous node voltages, both node deviations from the stored levels stay below half supply for all time: window bound, shared disturbance history, first contact (absolutely continuous charge paths included) |
+| **Lean proves** (`lean/`) | Given a `RowCertificate`, the stated input and device hypotheses and a solution with continuous node voltages starting within 0.25 mV of the stored rails, the high node stays above half supply and the low node below it. The full start rectangle and the treatment of jumps are justified on paper. |
 | **The interval program computes** (`src/`) | outward-rounded enclosures of the law's charge and current on every tile, the start set, the face levels, and the comparisons that decide a row |
 | **The independent audit re-checks** (`audit/`) | only those comparisons, with its own sums in ordinary floating point and a `1e−12` allowance; it takes the enclosures from the interval program |
 | **Only assumed** | the device law (the comparison law stands for the cell), ideal supply, ground and bodies, word line at 0, at most `B` per node in every sliding 10 ps |
@@ -84,11 +84,12 @@ arithmetic assumptions are in its section 8.
 ## What it does not say
 
 * **Read is not covered by this table.** A separate package, [read/](read/README.md), treats one read protocol at 1 V with its own proof.
-* [capacity/](capacity/README.md) shows that for one model cell, up to four rows at a 3.300 mA clamp per line stay within a 0.70–1.10 V line guard. With five equal bits and full drive sustained from 10 to 434 ps after release, a line leaves the guard. Lean checks the charge accounting. The circuit argument is on paper.
+* [capacity/](capacity/README.md) gives a 0.70–1.10 V guard for up to four rows under its 3.300 mA clamp protocol. For five equal bits, one adverse choice of offsets and disturbances with both loads at 90 fF and full drive from 10 through 434 ps defeats every policy under that cap with a continuing solution and no extra reservoir. Lean checks the lower voltage comparisons and the conditional charge exclusion. The circuit reduction and the upper guard are on paper.
 * [resistive/](resistive/README.md) puts a resistor of up to 20 Ω between the head and the far half of each line. For one model cell, any one to four rows can still be selected with one 3.300 mA clamp per line, even if all four are at the far tap. The lines are modelled with two taps each. Lean checks the numerical inequalities. The circuit argument is on paper.
 * [delay/](delay/README.md) lets the clamp of that two-tap model react to a voltage up to 1 ps old, with a delay that is constant during one evaluation. The same cap, sampling time and precharge still work for any one to four rows. Lean checks both voltage guards and both readouts during evaluation for the stated charge model. Precharge, storage and repeated reads are argued on paper. A lag, jitter and silicon are not covered.
 * Nothing about write, a word-line edge during hold, power-up or a change of
-  supply.
+  supply. A separate package, `sram-write-cycle-device-margins`, treats writing the
+  1 V cell and how far the line currents of the read guards may move.
 * **Nothing about silicon, about a foundry process, or about ngspice itself.** The
   law is built from a public *predictive* card and is not asserted to equal any
   simulator.

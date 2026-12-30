@@ -1,7 +1,7 @@
 {
   "package": {
-    "PROOF.md": "489a6d99971b0882f2a86be6a52a7cdfd94db5870081cb1a85e67cc28ccda5d6",
-    "README.md": "27fb84572989b4c8b7db8377f17a214fd8b368d115f32191679bfcd29d7f5fd5",
+    "PROOF.md": "65f82abd8f580555ab8bd29ca0f989075f2f6a0f269eb016b468b37ed4a77479",
+    "README.md": "5d043522acb297f1e0c3d85a5452db169a071df1229dba72894260e7525d5099",
     "lean/Apply.lean": "790eaaf6e9fda3af21e56776dd9a7b708261c19b891b9c1b38c8df4f39b2bd73",
     "lean/Balance.lean": "437c91b558388d0429a0f5e7bb6b6d8e0c5541b33152238a04306784bdc3b2e3",
     "lean/Cut.lean": "bbfc4dfebec6a2ee19dbc018c01c5a09a669e2bc044689a4a267afe4207906a2",
@@ -40,7 +40,7 @@
     "capacity/evidence/levels.csv": "e60f5f367951013fffb65533a850f53189dad7b0d15422b0e33fc242a4dcea36",
     "capacity/evidence/coverage.txt": "3066480c4068d5028c1fbbbc2e0cd3452f70a5586300439afc3d0bd2b5c5f641",
     "capacity/evidence/charges.txt": "f2480af7bf1bffe80799b8a5f593afaf8c0abf05b50bc1c9bafbd897fabce297",
-    "capacity/manifest.json": "a242a41fa0b4c7f75a9418a9aab6a7971963eb95bfaa1fee94a5f963576ea5eb",
+    "capacity/manifest.json": "13bef5bdcf55f14b14535eb6d458838ec3e63bc0c2ac0dfa6f2947916741628b",
     "lean/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea"
   }
 }

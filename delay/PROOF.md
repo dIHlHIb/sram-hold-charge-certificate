@@ -102,7 +102,7 @@ At a **present** tap voltage at most 0.85 the joint device bound is
 
     I − 0.514 F_L − 0.166 F_H ≤ 0.769066387.
 
-Where I exceeds 0.769066387, the input records give P ≤ 0.660347221. For an interval ending below the clip, the linear potential comparison applies over the entire interval since clipping the starting value can only help. For an interval ending above the clip, split at the last upward contact, if needed. Use I alone on the final flat part. Thus the cost-adjusted rate per L is at most 0.769066387 + 0.005(0.680) ≤ 0.772467. This interval proof includes any number of contacts.
+Where the present voltage is at most 0.85 and I exceeds 0.769066387, the input records give P ≤ 0.660347221. For an interval ending below the clip, the linear potential comparison applies over the entire interval since clipping the starting value can only help. For an interval ending above the clip, split at the last upward contact, if needed. Use I alone on the final flat part. Thus the cost-adjusted rate per L is at most 0.769066387 + 0.005(0.680) ≤ 0.772467. This interval proof includes any number of contacts.
 
 Write S = Y₀+Y₁ and Sᵣ = Y₀ʳ+Y₁ʳ. The resistor currents cancel. When both drops are at least 0.15, integration gives
 
@@ -153,7 +153,7 @@ For a signed voltage xᵢ and increasing signed curve hᵢ, put yᵢ = Yᵢ−h�
     d = γ(B₀+B₁)/2,       w = [R(D₁−D₀)+(B₀−B₁)/c]/2
     T₁ = T₀+w,             eᵢ = (d+Bᵢ)/c.
 
-The three quantities y₀, y₁, y₀+y₁ stay below d. At first contact of the sum both terms are nonnegative and the sum rate is strictly negative. At contact of a single term the other is nonpositive. The secants give an excess outward wire current over Dᵢ of at least −(D₀+D₁)/2. Continuity supplies a common left interval and integration contradicts first contact, including ties. Thus xᵢ < Tᵢ+eᵢ. [Pair.lean](Pair.lean) uses a head law active already at y₀ ≥ −0.001 fC and a remote law valid everywhere.
+The three quantities y₀, y₁, y₀+y₁ stay below d. At first contact of the sum both terms are nonnegative and the sum rate is strictly negative. At contact of a single term the other is nonpositive. The secants give an excess outward wire current over Dᵢ of at least −(D₀+D₁)/2. Continuity supplies a common left interval and integration contradicts first contact, including ties. Thus xᵢ < Tᵢ+eᵢ. [Pair.lean](Pair.lean) uses a head law active already at y₀ ≥ −0.001 fC and a remote law valid everywhere. The sum is used in the first-contact argument. The conclusions of `cuts` and `pair` give the two individual bounds at the chosen endpoint. Vary the endpoint for pointwise bounds.
 
 ### Only the small current is shifted in the accounting
 
@@ -205,6 +205,8 @@ If the final head were at least 0.9293, the rise bound at 12 and gap Δ₁ ≤ 0
     82.6(0.124336+0.238636) + 0.00032 + 4(0.166) = 30.6458072 fC.
 
 [Signal.lean](Signal.lean) and [Read.lean](Read.lean) use this contradiction. For comparison, the alternative moving-reference calculation in [check.py](check.py) uses **0.070 mA rounded up** at the head. Supply plus noise rate only requires 0.05+0.01 = 0.060 mA. Its separate no-crossing bound is 0.927688 V.
+
+In fact the no-crossing branch is empty at these sample times. Subtract the two lower residual origins and the two charges at 0.89 V from total physical charge. At observation the head is above 0.89 V, so the remote upper auxiliary is at least 0.89−0.0885 by the location bounds. This gives a normalized total of at least −82.6·0.0885. Through 12 ps the increase apart from boost is at most 0.10+12(0.05+0.01+4·0.000507). If the head never reached 0.89 V before 12, boost was off and the initial normalized total was at most 82.6·0.229+1.80832. Otherwise start at the last such contact. There the normalized total is at most 82.6·0.163636+1.80832 by the upper guard, and at most 3.25 fC of delayed boost remains. The loss from 12 to observation is at most 28.878156 or 26.7290896 fC respectively, contradicting the required loss. This strengthening is on paper.
 
 ### A crossing and the old supply
 

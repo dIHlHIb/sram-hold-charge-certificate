@@ -2,14 +2,14 @@
 
 In a mathematical model of a 64-row 6T SRAM column, how many rows can be switched on together while a clamp of limited current keeps both bit lines within a chosen guard, 0.70–1.10 V?
 
-**The exclusion needs a sustained pulse.** At both currents a quick estimate gives the same counts. **The gain is a proof on both sides.** Every allowed sequence up to the stated count stays within the line guard. With one more row, one unanimous pattern takes a line out of the guard under every controller with the same current cap.
+**The exclusion needs a sustained pulse.** At both currents a quick estimate gives the same counts. **The gain is a proof on both sides.** Every allowed sequence up to the stated count stays within the line guard. With one more row, one unanimous pattern with the adverse inputs of [§7](PROOF.md#7-why-another-row-can-be-impossible) defeats every policy under that cap with a continuing solution and no additional charge reservoir.
 
 | Cap per line | Guaranteed selection | Unanimous selection that defeats the 0.70–1.10 V guard | Full drive from 10 ps through at least |
 |---:|---:|---:|---:|
 | 3.300 mA | 1–4 rows | 5 rows | 434 ps |
 | 6.213 mA | 1–8 rows | 9 rows | 10,450 ps |
 
-Times run from release. In the counterexample all selected low nodes face one line. The proof leaves shorter pulses open. With at least one selected high on each line, five rows at 3.300 mA still pass [every comparison](evidence/schedule.txt). Nine at 6.213 mA pass with 51 ps of evaluation before sensing and 25 ps of precharge.
+Times run from release. In the counterexample all selected low nodes face one line. The proof leaves shorter pulses open. With at least one selected high on each line, five rows at 3.300 mA still pass [every comparison](evidence/schedule.txt). With the same mixed-data condition, nine rows at 6.213 mA pass the scalar comparisons at 51 ps before sensing and 25 ps of precharge. These extra comparisons are separate from the two uniform counts in `Capacity.both`.
 
 Losing the guard implies neither a logic error nor a lost bit. In [simulations](evidence/corners.txt), storage error stayed below 0.21 V through 434 ps for five rows and 240 ps for nine. Netlists for these runs and the quick estimate are not included.
 
@@ -34,6 +34,6 @@ Use a writable copy, Python 3.10+ and Lean 4.19.0 on your path. Set `PYTHON`, `L
 
 The first checks archived bounds, exact arithmetic, Lean proofs, closed examples and rejection controls. The second also regenerates device bounds with C++17 and the PTM 45 nm HP v4.0 card from the [PTM site](https://mec.umn.edu/ptm). The card is not redistributed. Its SHA-256 is in the [manifest](manifest.json). Both commands were tested on macOS arm64. Success ends in `VERDICT PASS`.
 
-[Lean](lean/Decision.lean) proves the conditional charge comparisons and iteration. The [circuit reduction, storage, sensing and recovery analysis](PROOF.md#8-what-lean-proves) remain on paper. [Dependencies](evidence/lean.txt) · [Margins](evidence/schedule.txt) · [License](LICENSE)
+[Lean](lean/Decision.lean) proves conditional lower bounds on both lines and iterates them. The positive conclusion gives more than 710 mV in evaluation, more than 700 mV during restoration and at least 997 mV at launch. The upper guard needs the paper argument. The negative conclusion uses a fast-slice implication conditional on the guard. The [circuit reduction, storage, sensing and recovery analysis](PROOF.md#8-what-lean-proves) remain on paper. [Dependencies](evidence/lean.txt) · [Margins](evidence/schedule.txt) · [License](LICENSE)
 
 **An AI wrote this package. No human has reviewed it.**

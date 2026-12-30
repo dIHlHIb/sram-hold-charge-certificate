@@ -44,10 +44,10 @@ The first command checks the entire certificate. Expect a few minutes on a recen
 | [manifest.json](manifest.json) | Hashes for law, code, proof, inputs, witness, coverage and reference outputs. Detects changes relative to this copy. It is unsigned. |
 | [src/column.cpp](src/column.cpp) | Rebuilds interval tables, checks [32 faces and 17 levels](evidence/levels.csv), full-domain slopes, drift and all port tests. [Coverage log](evidence/coverage.txt) |
 | [src/timing.py](src/timing.py) | Independent exact arithmetic for flight, sensing, early miss and recovery. [Directed bounds and exact fractions](evidence/timing.txt) |
-| [lean/](lean/) | Conditional real-axis proof and kernel-checked rational inequalities, including equality with the 15 Python fractions. [Dependencies](evidence/lean.txt) |
+| [lean/](lean/) | Conditional proof on an abstract ordered time axis and kernel-checked rational inequalities, including equality with the 15 Python fractions. [Dependencies](evidence/lean.txt) |
 | [src/run.py](src/run.py) | Verifies inputs, compares replay to evidence, checks Lean and enforces [expected failures](evidence/negative.txt) |
 | [audit/](audit/) | Optional simulations with a fixed seed and explicit devices. No simulation result enters the proof. |
 
-Lean proves the abstract implication under local comparison hypotheses. **Device enclosures, the continuous circuit reduction and their connection to those hypotheses remain outside Lean.** See [the trust boundary](PROOF.md#8-what-to-trust). Replay uses the same interval implementation that produced the evidence.
+Lean proves the abstract implication under local comparison hypotheses. Applying it to the circuit requires interpreting the time and arithmetic laws over the reals and identifying each sampled difference and reported error with the corresponding physical voltages. **Device enclosures, the continuous circuit reduction and their connection to those hypotheses remain outside Lean.** See [the trust boundary](PROOF.md#8-what-to-trust). Replay uses the same interval implementation that produced the evidence.
 
 The interval and device code builds on the MIT-licensed [SRAM hold charge certificate](../README.md). The card values come from the Predictive Technology Model (W. Zhao and Y. Cao, IEEE TED 53(11), 2006), and the form of the equations follows BSIM4 of the UC Berkeley BSIM group. The hold result itself applies with a low word line and supplies no read guarantee. This package is distributed under the [MIT license](LICENSE).
