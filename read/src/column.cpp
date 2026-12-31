@@ -165,7 +165,7 @@ struct Cell {
         if(on)require(gates.at(cut).first==950,"plateau range");
         for(auto& t:c.data)for(int i:{0,1})for(auto& p:ports[i][t.index[i]])
             storage=min(storage,(t.slack[i]+p.ss-p.sd.mag()).lo);
-        printf("%s min diagonal slacks storage %.6g line/device %.6g\n",on?"active":"idle",storage,line);
+        printf("%s min diagonal slacks storage %.1074g line/device %.1074g\n",on?"active":"idle",storage,line);
         stats("ports");
         require(storage>0&&line>0,"inverse");
     }
@@ -238,12 +238,12 @@ struct Atlas {
                 B residual=p.dot(t->f)+p.threshold()+(B(k[i])-target[i]);
                 slack=min(slack,-residual.hi);
                 if(residual.hi>=0){
-                    printf("%s face %d from %.9g to %.9g residual %.8g\n",label.c_str(),i,k[i],target[i],residual.hi);
+                    printf("%s face %d from %.1074g to %.1074g residual %.1074g\n",label.c_str(),i,k[i],target[i],residual.hi);
                     throw runtime_error("outward drift");
                 }
             }
         }
-        printf("%-10s kept %zu drift_checks %d min_margin %.8g mA x [%.6g,%.6g] y [%.6g,%.6g]\n",label.c_str(),a.size(),contacts,slack,ext[0].lo,ext[0].hi,ext[1].lo,ext[1].hi);
+        printf("%-10s kept %zu drift_checks %d min_margin %.1074g mA x [%.1074g,%.1074g] y [%.1074g,%.1074g]\n",label.c_str(),a.size(),contacts,slack,ext[0].lo,ext[0].hi,ext[1].lo,ext[1].hi);
         require(slack>up(C::faceMargin),"insufficient drift margin");
         return ext;
     }
@@ -262,7 +262,7 @@ void within(B x,double a,double b,const char* why){
     // Allow a zero endpoint exactly. Otherwise compare against the inward
     // endpoints of enclosures of the written decimal constants.
     if(!(x.lo>=(a==0?0:up(a))&&x.hi<=(b==0?0:down(b)))){
-        printf("%s [%.15g,%.15g] vs [%.15g,%.15g]\n",why,x.lo,x.hi,a,b);
+        printf("%s [%.1074g,%.1074g] vs [%.1074g,%.1074g]\n",why,x.lo,x.hi,a,b);
         throw runtime_error("port bound");
     }
 }
@@ -287,14 +287,14 @@ void start(Cell& off,Levels k){
     }
     for(int i=0;i<int(faces.size());i++)require(faces[i].dot(z).hi<k[i],"start charge");
     require(margin>0,"DC margin");
-    printf("initial |z| %.7g %.7g fC, DC inward margin %.7g mA\n",z[0].mag(),z[1].mag(),margin);
+    printf("initial |z| %.1074g %.1074g fC, DC inward margin %.1074g mA\n",z[0].mag(),z[1].mag(),margin);
 }
 
 void contracts(Atlas& off, Atlas& on, const Levels& a, const Levels& k, Two idle,Two recovery){
     for(int i:{0,1}){
         auto p=off.idleBounds(i,idle[i]);
         auto r=off.idleBounds(i,recovery[i]);
-        printf("off %d Id [%.8g,%.8g] dd [%.8g,%.8g] |ds| %.8g, recovery Id [%.8g,%.8g] dd [%.8g,%.8g] |ds| %.8g\n",
+        printf("off %d Id [%.1074g,%.1074g] dd [%.1074g,%.1074g] |ds| %.1074g, recovery Id [%.1074g,%.1074g] dd [%.1074g,%.1074g] |ds| %.1074g\n",
                i,p.id.lo,p.id.hi,p.dd.lo,p.dd.hi,p.ds.mag(),r.id.lo,r.id.hi,r.dd.lo,r.dd.hi,r.ds.mag());
         within(idle[i],-C::readyDev,C::readyDev,"idle excursion");
         within(p.id,0,C::idleMax,"idle drain");
@@ -313,7 +313,7 @@ void contracts(Atlas& off, Atlas& on, const Levels& a, const Levels& k, Two idle
         auto p=accessRange(off.cell.c.phys(i,idle[i]),997,1003,-30,30);
         init.push(p);
     }
-    printf("release drain charge [%.8g,%.8g]\n",init.get().qd.lo,init.get().qd.hi);
+    printf("release drain charge [%.1074g,%.1074g]\n",init.get().qd.lo,init.get().qd.hi);
     within(init.get().qd,C::startQMin,C::startQMax,"release Qd");
     within(B(-k[3],k[1])+sym(budget.hi),-C::readyZ,C::readyZ,"idle zL");
     within(B(-a[3],a[1])+sym(budget.hi),C::zMin,C::zMax,"active zL");
@@ -330,7 +330,7 @@ void contracts(Atlas& off, Atlas& on, const Levels& a, const Levels& k, Two idle
             h.push(*t->h);l.push(*t->l);
         }
         auto p=h.get(),q=l.get();
-        printf("%s HId [%.8g,%.8g] LId [%.8g,%.8g] HQd [%.8g,%.8g] LQd [%.8g,%.8g] Id-.5F [%.8g,%.8g]\n",
+        printf("%s HId [%.1074g,%.1074g] LId [%.1074g,%.1074g] HQd [%.1074g,%.1074g] LQd [%.1074g,%.1074g] Id-.5F [%.1074g,%.1074g]\n",
                plateau?"plateau":"all WL",p.id.lo,p.id.hi,q.id.lo,q.id.hi,p.qd.lo,p.qd.hi,q.qd.lo,q.qd.hi,mix.lo,mix.hi);
         within(p.id,-C::highMax,C::highMax,"high Id");
         within(q.id,0,C::lowMax,"low Id");
@@ -345,7 +345,7 @@ struct Extrema {
     void add(B y){x=count?hull(x,y):y;++count;}
     void show(const char *name){
         require(count>0,"empty test");
-        printf("%s records %d [%.12g,%.12g]\n",name,count,x.lo,x.hi);
+        printf("%s records %d [%.1074g,%.1074g]\n",name,count,x.lo,x.hi);
     }
 };
 B compensated(const Port &p,B inv,double alpha){

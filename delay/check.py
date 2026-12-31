@@ -1,5 +1,5 @@
 """Two taps, one fixed delay in [0,1] ps. Run with python3 -B check.py.
-All tests use exact fractions. Decimals in the output are for display only.
+The tests and reported bounds use exact fractions.
 """
 from fractions import Fraction as F
 from itertools import product
@@ -21,7 +21,7 @@ corners = list(product([70, C], [0, Rm]))
 
 def show(title, values, limits):
     assert all(x < b for x, b in zip(values, nums(limits), strict=True))
-    print(title, *(f"{float(x):.12f}" for x in values))
+    print(title, *values)
 
 
 def pair(c, R, b, d):
@@ -121,7 +121,7 @@ def guard():
         bank = 70*min(lower(x-D1)+lower(x-A), x+lower(x-D0-A))-F("5.56032")
         assert 0 < debt < bank and slope+L > F("3.30")
         if (k0, k1) in [(0, 4), (1, 3)]:
-            print("drop", (k0, k1), "debt, bank (fC)", float(debt), float(bank))
+            print("drop", (k0, k1), "debt, bank (fC)", debt, bank)
 
 
 def excursion():

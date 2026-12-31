@@ -5,9 +5,15 @@ storage nodes. How much can it push, on both nodes at once, over and over,
 without any time limit, and still never flip the bit? This repository proves such
 a number for **one modelled cell**. Example: at a 0.56 V supply, with each of the
 six transistors mismatched by up to ±30 mV at its gate, **0.122875 fC of
-disturbance charge per storage node in every 10 ps** is safe: either sign, any
-current waveform, arbitrarily sharp pulses, forever, while the bit lines move
-anywhere between ground and 0.56 V. Neither storage node ever reaches half
+absolute disturbance charge per storage node in every sliding 10 ps** is safe
+for either sign of locally integrable current, including arbitrarily narrow
+pulses, for unlimited time. Ideal impulses are excluded. Both bit lines may
+move anywhere in [0, 0.56] V, continuously except for finitely many jumps
+on each bounded time interval. A jump requires both one-sided limits
+at positive times. Keep both total storage charges
+fixed through a jump. Follow the connected voltage branch as the line pair moves along
+straight segments from its left limit through its specified value to its
+right limit. At time zero use only the outgoing segment. Neither storage node ever reaches half
 supply. It is a guarantee in one direction: more
 charge may or may not flip the cell. It is a statement about a mathematical
 transistor model, **not about silicon**.
@@ -18,6 +24,8 @@ arm64.**
 
 **Corrected on 31 December 2026:** one step of the written proof, at jumps of the bit
 lines. No number changes. See [the correction](#correction-of-31-december-2026).
+
+Lean proves conditional retention. Interval programs enclose the device law. The inverse charge map, jump rule and existence argument are developed on paper in [PROOF.md](PROOF.md).
 
 [Conditional bounds for multirow SRAM reads](paper/paper.pdf) brings together the conditional two-tap read proofs and the [separate write and margin results](https://github.com/dIHlHIb/sram-write-cycle-device-margins). In the specified model, the stated feedback and restart conditions allow any one to four rows, even all remote, with a 3.300 mA evaluation cap per line. Under sustained drive through 434 ps, a particular five-row input defeats the guard for every policy with that cap, the same charge stores and a continuing solution. The [five-row extension](five-rows/README.md) closes the 80 ps question for the paper’s feedback laws. One allowed matched load and input, with five selected remote rows and one idle head row, defeat the joint guard before the first strobe. Arbitrary capped policies at 80 ps remain open. Guard loss alone does not establish a wrong flag or a bit flip. The write result has its own line and driver requirements. The paper and checker used AI extensively. Independent AI checks re-derived parts of the underlying arguments. No human expert or journal has reviewed this paper.
 
@@ -82,8 +90,9 @@ these conditions:
   length, and 0.2 fF extra capacitance on each storage node;
 * word line exactly 0, ideal supply, ground and transistor bodies;
 * each bit line anywhere between 0 and the **row's** VDD, independently, moving
-  continuously except for finitely many jumps in any bounded time;
-* charge injected only at the two storage nodes `Q` and `QB`;
+  continuously except for finitely many jumps in any bounded time, with the
+  fixed-charge continuation through each jump specified above;
+* locally integrable current injected only at the two storage nodes `Q` and `QB`, zero before time zero;
 * six independent, constant gate-voltage offsets within the stated box (a voltage
   source in series with each gate);
 * start with each storage node within 0.25 mV of its stored rail (the start
@@ -216,6 +225,9 @@ Devices* 53(11), 2006; and BSIM4 is the work of the UC Berkeley BSIM group.
 Found in a scoped search during the work. **It does not establish priority.** The
 summaries are from that search.
 
+In the comparison below, “any waveform” for this result means a locally
+integrable current subject to the sliding absolute-charge budget above.
+
 * Song, Yu and DinakarRao, TCAD 2014:
   [SRAM reachability under transistor variation](https://mason.gmu.edu/~spudukot/Files/TCAD14.pdf)
   (40 nm, threshold shifts as linearised added drain currents, finite read and
@@ -239,7 +251,7 @@ summaries are from that search.
   [barrier certificates](https://web.mit.edu/~jadbabai/www/papers/TAC05-Barrier.pdf);
   Sontag, [integral input-to-state stability](https://sontaglab.org/FTPDIR/iiss.pdf).
 
-No comparable demonstration of the joint claim (all current shapes, all offsets in
+No comparable demonstration of the joint claim (all admissible current shapes, all offsets in
 a box, free bit lines, unlimited duration) was found. The contribution claimed is
 narrow; this is neither a first SRAM verification nor a guarantee for silicon or
 a commercial simulator.

@@ -53,7 +53,7 @@ struct Envelope {
         B a=mv(ai),b=mv(bi);
         B j=rows.front().eval(a,b);
         for(auto& s:rows)j=hull(j,s.eval(a,b));
-        printf("%s records %zu a=%d/1000 b=%d/1000 J [%.9f,%.9f] mA\n",
+        printf("%s records %zu a=%d/1000 b=%d/1000 J [%.1074g,%.1074g] mA\n",
                name.c_str(),rows.size(),ai,bi,j.lo,j.hi);
         out.add(name+"_a","per1000",ai);
         out.add(name+"_b","per1000",bi);

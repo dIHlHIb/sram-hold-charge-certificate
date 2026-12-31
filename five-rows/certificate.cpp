@@ -120,7 +120,7 @@ Walls contract(int step,Walls w){
         kept.push_back(&t);
     }
     require(!kept.empty(),"empty");
-    printf("%2d %5zu x %6.3f %6.3f l %6.3f %6.3f zH %6.3f %6.3f zL %6.3f %6.3f J %9.6f %9.6f e %7.4f %7.4f I %.4f %.4f\n",step,kept.size(),v[0].lo,v[0].hi,v[1].lo,v[1].hi,z[0].lo,z[0].hi,z[1].lo,z[1].hi,floor.lo,floor.hi,drain.lo,drain.hi,I.lo,I.hi);
+    printf("%2d %5zu x %a %a l %a %a zH %a %a zL %a %a J %a %a e %a %a I %a %a\n",step,kept.size(),v[0].lo,v[0].hi,v[1].lo,v[1].hi,z[0].lo,z[0].hi,z[1].lo,z[1].hi,floor.lo,floor.hi,drain.lo,drain.hi,I.lo,I.hi);
     for(auto bound:levels)if(step>=bound.step){
         within(floor,bound.alpha,.728,"effective draw");
         within(5*drain,bound.lower,bound.upper,"five residual");
@@ -201,7 +201,7 @@ void base(){
     B x=70*mv(297)+l.qd-dec(.7977)*mv(997)-mv(80);
     within(z,21,21.4,"initial Z");
     within(x,20.76,20.82,"initial X");
-    printf("Launch X %.8f %.8f Z %.8f %.8f ramp J %.7f %.7f head residual %.7f %.7f\n",
+    printf("Launch X %a %a Z %a %a ramp J %a %a head residual %a %a\n",
         x.lo,x.hi,z.lo,z.hi,all.lo,all.hi,e.lo,e.hi);
 }
 

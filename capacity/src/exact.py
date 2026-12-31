@@ -173,15 +173,19 @@ def margins(p):
                     signal_fC=drive*(sense-10)-opposing*sense-width-sum(signal)*Q('.05')
                               -rebound-Q('.073')*cmax, release_mV=1000*(Q('.003')-error))
 
+    def floor_text(x):
+        n = x*10**9//1
+        return ('-' if n<0 else '')+f'{abs(n)//10**9}.{abs(n)%10**9:09d}'
+
     rows = ['Residuals at S=50 ps, P=24 ps, G=40 mS. Positive passes. '
-            'Printed values rounded to nearest. See charges.txt for both floor tests.']
+            'Residuals rounded down. See charges.txt for both floor tests.']
     for k in range(1, 10):
         guard = at(k, 50, 24)
         if k == 1:
             rows.append('k '+' '.join(guard)+' rejected')
         failures = [name for name, value in guard.items() if value <= 0]
         require(failures == ([] if k <= 8 else ['signal_fC', 'release_mV']), 'schedule')
-        rows.append(f'{k} '+' '.join(f'{float(x):.9f}' for x in guard.values())
+        rows.append(f'{k} '+' '.join(floor_text(x) for x in guard.values())
                     +' '+(','.join(failures) or '-'))
     for k, peak, _ in DESIGNS:
         j = k+1

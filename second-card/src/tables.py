@@ -78,10 +78,14 @@ def table(folder):
         for phase in ('selected', 'ready', 'recovery'):
             assert max(map(abs, ports[f'{phase}_{side}'])) < F('.35')
     rows = {k: comparisons(ports, ready, k) for k in range(1, 7)}
-    out = ['Slack of each sufficient comparison at 50 ps, 24 ps, 40 uA, 40 mS. Positive passes.']
+    def display(key, v):
+        x = v*10**6
+        n = -(-x//1) if key in ('need_mA','reserve_fC') else x//1
+        return ('-' if n < 0 else '') + f'{abs(n)//10**6}.{abs(n)%10**6:06d}'
+    out = ['Slack of each sufficient comparison at 50 ps, 24 ps, 40 uA, 40 mS. Positive passes. Need and reserve rounded up, force and slacks down.']
     out.append('rows '+' '.join(rows[1]))
     for k, r in rows.items():
-        out.append(f'{k} '+' '.join(f'{float(v):.6f}' for v in r.values()))
+        out.append(f'{k} '+' '.join(display(name, v) for name, v in r.items()))
     for cap, held, lost, end in (('3.104', 4, 5, 745), ('3.300', 4, 6, 151)):
         for k in range(1, held+1):
             r = rows[k]

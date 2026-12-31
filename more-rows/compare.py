@@ -9,6 +9,9 @@ def D(x):
     assert not isinstance(x,float)
     return F(x)
 g=D("1.035")
+def upper(v):
+    n=-(-v*10**10//1)
+    return ('-' if n<0 else '')+f'{abs(n)//10**10}.{abs(n)%10**10:010d}'
 def tables():
     p=base/'capacity/evidence/ports.csv'
     assert p.read_bytes()==(base/'paper/data/ports.csv').read_bytes()
@@ -49,7 +52,7 @@ def tables():
     for z in ('inside(mixed,-590570000,887138000)','inside(keep,-227025000,660347221)',
               'if(p.id.hi>down(.769066387))keep.add(z)'):assert z in probe
     cov=(base/'capacity/evidence/coverage.txt').read_text()
-    for s in ('selected   kept 344393 drift_checks 693292','ready      kept 242','active min diagonal slacks storage 2.38106 line/device 0.412732'):assert s in cov
+    for s in ('selected   kept 344393 drift_checks 693292','ready      kept 242','active min diagonal slacks storage 2.381061822797524651917910887277685105800628662109375 line/device 0.412731852643306973416059690862311981618404388427734375'):assert s in cov
     assert sum(1 for l in cov.splitlines() if l.startswith('idle ') and 'min_margin' in l)==16
     assert all(D(l.split('min_margin ')[1].split()[0])>0 for l in cov.splitlines() if 'min_margin' in l)
     assert D('.079314')+D('.6604')+D('.59057')+D('.05')*D('.68')<D('1.365')
@@ -189,7 +192,7 @@ def verify(row,verbose=True):
         print('rows',n,'minimum drive',h,r,'maxima (V, split, normalized R) or (V, duration)')
         for key,ls in zip(('drop','rise','H drop','one L','many L'),(low,high,Hlist,Llist[:1],Llist[1:])):
             v,*idx=max(ls)
-            print(f' {key:9} {float(v):.10f}',*[str(i) for i in idx])
+            print(f' {key:9} {upper(v)}',*[str(i) for i in idx])
     return max(low)[0],max(high)[0],max(Hlist)[0],max(x[0] for x in Llist)
 def restart():
     b,c=D('.1014'),D('.0014')
@@ -200,7 +203,7 @@ def restart():
     v=D('.298')/sum(D('6.4')**i/factorial(i) for i in range(25))
     e=(b+d)/70
     z=(c+d)/70+D('.05')/70+D('.02')*D('.0366')
-    print('return extra',float(max(e,z)),'restart',float(D('.00209')+max(e+v,z+D('1.36')*v)))
+    print('return extra',upper(max(e,z)),'restart',upper(D('.00209')+max(e+v,z+D('1.36')*v)))
     assert D('.00209')+max(e+v,z+D('1.36')*v)<D('.005')
     # Once every row has returned to ready, tighten the comparison at t=16.
     def decay(x):
@@ -215,7 +218,7 @@ def restart():
     v=D('.0365')*decay('3.84')
     final=D('.00111')+max(e+v,z+D('1.36')*v)
     assert final<D('.0041')
-    print('after ready, mV',float(1000*entry),'after 40 ps, mV',float(1000*final))
+    print('after ready, mV',upper(1000*entry),'after 40 ps, mV',upper(1000*final))
     return D('.0024')
 def check():
     tables()

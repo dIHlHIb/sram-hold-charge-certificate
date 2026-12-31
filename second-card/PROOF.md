@@ -42,7 +42,7 @@ The original 1 V comparison failed before this point and its timing were selecte
 
 **The law's silent assumptions.** The card reader pins 88 named parameters for each polarity. The law also uses one oxide thickness where the card has three names, and one value for several source and drain pairs. [derive.py](src/derive.py) checks the equalities for both polarities, including `toxm = toxe`, `toxref = toxe` and `cgso = cgdo`. The law uses `rdsw` and does not read `rdw` or `rsw`. Other fixed choices are part of this law.
 
-**Rounding.** The port export rounds upper bounds up and lower bounds down in steps of 10⁻⁹ of the named unit. The ready-row rate and width use ceilings. Decimal parameters and the hold budget are widened on both sides. Saved read levels are binary64 witnesses. The displayed slacks are rounded to nearest. The decay factor uses 1/Σ xⁱ/i! up to i = 24, which is above exp(−x).
+**Rounding.** The port export rounds upper bounds up and lower bounds down in steps of 10⁻⁹ of the named unit. The ready-row rate and width use ceilings. Decimal parameters and the hold budget are widened on both sides. Saved read levels are binary64 witnesses. Displayed need and reserve are rounded up, force and slacks down. The decay factor uses 1/Σ xⁱ/i! up to i = 24, which is above exp(−x).
 
 ## 3. Storage and lines
 

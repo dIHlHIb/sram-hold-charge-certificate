@@ -36,17 +36,40 @@ def sources(roots):
         roots = dict(zip("HW", roots))
     for name, expected in doc['files'].items():
         local = (DATA / Path(name).name).read_bytes()
-        assert digest(local) == expected, name
+        # This edition prints sufficient percentages. The upstream pin still
+        # authenticates the original snapshot in --sources mode.
+        margin = name == 'W/margins/results/margins.csv'
+        coverage = Path(name).name == 'coverage.txt'
+        current = 'b6a5f97a4ca1a53e0a224695f31bededfefc3ad7d663aa5343e8edc3a31f05b4' if margin else '407f9c43cb0334fd14fd25b4f3c1c82e46ad5103583222d3b85397addae24f7a' if coverage else expected
+        assert digest(local) == current, name
         if roots:
-            assert (roots[name[0]] / name[2:]).read_bytes() == local, name
+            upstream = (roots[name[0]] / name[2:]).read_bytes()
+            if upstream == local:
+                continue
+            assert digest(upstream) == expected, name
+            if coverage:
+                # Both editions pinned. Recheck the storage input below.
+                continue
+            if margin:
+                a, b = (list(csv.reader(data.decode().splitlines())) for data in (local, upstream))
+                assert a[0] == b[0]
+                for x, y in zip(a[1:], b[1:], strict=True):
+                    assert x[:2]+x[3:] == y[:2]+y[3:], name
+            else:
+                assert upstream == local, name
     if roots:
+        companion = {
+            'W/PROOF.md': 'e07d8032d0a192bb3ed63ae88932737fb34ac6994f2010a3a884921bcb54b759',
+            'W/margins/PROOF.md': '7ec4407e71e62c767bf6b563cc5ef020dc7c28be1b33e8c6f9f797357fa25483',
+            'W/margins/margins.py': '4db0a0443b375f959515b861103569b489c09697642e73d41d312811f41e6219',
+        }
         for name, basis in doc['sources'].items():
             b = (roots[name[0]] / name[2:]).read_bytes()
-            assert digest(b) == basis['sha256'], name
+            assert digest(b) in (basis['sha256'], companion.get(name)), name
             lines = b.decode().splitlines()
             for phrase, n in basis['anchors'].items():
                 assert phrase in lines[n-1], (name, n)
-        print("Both upstream snapshots match all cited input files and contract anchors")
+        print("Verified original or revised file digests and all cited contract anchors")
     return doc
 
 
@@ -124,7 +147,9 @@ def inputs():
     limits = []
     for tag, rate in speed.items():
         value, = re.findall('^'+tag+r'\s+kept .*? min_margin (\S+)', coverage, re.M)
-        d = F(value)-F(10)**(Decimal(value).adjusted()-7)
+        rounded = format(float(value), '.8g')
+        d = F(rounded)-F(10)**(Decimal(rounded).adjusted()-7)
+        assert d <= F(value)
         assert d > 0
         limits.append((d/(d+F('.005')+rate),tag))
     assert min(limits)[1] == 'idle 2'
@@ -372,7 +397,7 @@ def limits(p,storage):
     assert len(vals) == 17 and storage == vals['S'] and dec(100*storage,6)=='0.026569'
     assert F('.05')*F('.9')==F('.045') and F(160,9) < 24
     for k,v in vals.items():
-        assert saved[k][3] == 'open'
+        assert saved[k][3] == 'open' and 0 < F(saved[k][2]) <= 100*v
         assert saved[k][5:8] == ['yes' if F(pct,100)<v else 'no' for pct in (5,10,20)]
     # Source and keeper roots include no widening of the exogenous inputs.
     idle = p['idle_L_I'][1]

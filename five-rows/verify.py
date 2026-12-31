@@ -28,7 +28,7 @@ def digest(path):
 
 def inputs(card):
     file = BASE / "manifest.json"
-    assert digest(file) == "593b56daf7b0c20931d0aaaa0a5b76090392f76c3f8afe767a330eaeabfb60fe"
+    assert digest(file) == "4461a8a9c8df5ea678d882fa974458f106479fdc455a1161969c28924a52a424"
     manifest = json.loads(file.read_text())
     for name, expected in manifest["files"].items():
         if name.startswith(("src/", "evidence/")) or name == "PROOF.md":

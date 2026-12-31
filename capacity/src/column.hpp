@@ -169,7 +169,7 @@ struct Cell {
         if(on)require(gates.at(cut).first==950,"plateau range");
         for(auto& t:c.data)for(int i:{0,1})for(auto& p:ports[i][t.index[i]])
             storage=min(storage,(t.slack[i]+p.ss-p.sd.mag()).lo);
-        printf("%s min diagonal slacks storage %.6g line/device %.6g\n",on?"active":"idle",storage,line);
+        printf("%s min diagonal slacks storage %.1074g line/device %.1074g\n",on?"active":"idle",storage,line);
         stats("ports");
         require(storage>0&&line>0,"inverse");
     }
@@ -267,12 +267,12 @@ struct Atlas {
                 B residual=p.dot(t->f)+p.threshold()+(B(k[i])-target[i]);
                 slack=min(slack,-residual.hi);
                 if(residual.hi>=0){
-                    printf("%s face %d from %.9g to %.9g residual %.8g\n",label.c_str(),i,k[i],target[i],residual.hi);
+                    printf("%s face %d from %.1074g to %.1074g residual %.1074g\n",label.c_str(),i,k[i],target[i],residual.hi);
                     throw runtime_error("outward drift");
                 }
             }
         }
-        printf("%-10s kept %zu drift_checks %d min_margin %.8g mA x [%.6g,%.6g] y [%.6g,%.6g]\n",label.c_str(),a.size(),contacts,slack,ext[0].lo,ext[0].hi,ext[1].lo,ext[1].hi);
+        printf("%-10s kept %zu drift_checks %d min_margin %.1074g mA x [%.1074g,%.1074g] y [%.1074g,%.1074g]\n",label.c_str(),a.size(),contacts,slack,ext[0].lo,ext[0].hi,ext[1].lo,ext[1].hi);
         require(contacts>0 && slack>0,"missing or non-inward contacts");
         return ext;
     }
@@ -291,7 +291,7 @@ void within(B x,double a,double b,const char* why){
     // Allow a zero endpoint exactly. Otherwise compare against the inward
     // endpoints of enclosures of the written decimal constants.
     if(!(x.lo>=(a==0?0:up(a))&&x.hi<=(b==0?0:down(b)))){
-        printf("%s [%.15g,%.15g] vs [%.15g,%.15g]\n",why,x.lo,x.hi,a,b);
+        printf("%s [%.1074g,%.1074g] vs [%.1074g,%.1074g]\n",why,x.lo,x.hi,a,b);
         throw runtime_error("port bound");
     }
 }
@@ -316,7 +316,7 @@ void start(Cell& off,Levels k){
     }
     for(int i=0;i<int(faces.size());i++)require(faces[i].dot(z).hi<k[i],"start charge");
     require(margin>0,"DC margin");
-    printf("initial |z| %.7g %.7g fC, DC inward margin %.7g mA\n",z[0].mag(),z[1].mag(),margin);
+    printf("initial |z| %.1074g %.1074g fC, DC inward margin %.1074g mA\n",z[0].mag(),z[1].mag(),margin);
 }
 
 // Parse levels as binary64 witnesses. Directions and all assumptions fixed.

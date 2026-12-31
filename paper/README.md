@@ -22,7 +22,7 @@ Use Python 3.10 or later with assertions enabled. Only the standard library is n
 python3 check.py --sources READ_ROOT WRITE_ROOT
 ~~~
 
-The last option checks the byte digests of the input files and the positions of the contract excerpts in `data/sources.json`. H denotes the read repository and W the write repository. The bundled data are unchanged copies of the listed inputs. The levels, port table and drift summary are identical in both revisions. The selected residual file restates the read probe's tests. Its charge bounds and clipping implication still require that device check.
+The last option checks the byte digests of the input files and the positions of the contract excerpts in `data/sources.json`. H denotes the read repository and W the write repository. Two displays differ from the linked snapshots. In `margins.csv` the percentage column rounds down. The exact fractions are unchanged. Coverage endpoints give exact binary64 values. The levels and port table agree between packages. The full-precision coverage and corrected margin table match the companion editions identified by digest in `check.py`. The checker accepts the pinned source digests and the listed companion digests, and checks the same contract phrases and storage summary. The selected residual file restates the read probe's tests. Its charge bounds and clipping implication still require that device check.
 
 ## Reading the audit
 
