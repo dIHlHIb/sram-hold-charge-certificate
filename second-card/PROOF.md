@@ -104,6 +104,8 @@ Five rows at 3.300 mA are not excluded by this comparison, since L₅ is smaller
 
 ## 7. Hold
 
+The parent's [section 7](../PROOF.md#7-first-contact) was corrected on 31 December 2026 at the step where a bit line jumps. This bound relies on that section since its first version. The finite test and the 1.029 fC are unchanged.
+
 [hold.cpp](src/hold.cpp) runs the published checker with the new card, 32 nm drawn length and 0.9 V supply. The grid, faces and rates are the published ones. A bisection on 0.001 fC finds 1.029. The checker and the [separate audit](../audit/audit.cpp) both accept it. The audit reuses the checker's interval enclosures and repeats the decision with ordinary floating point and a chosen 10⁻¹² allowance. At 1.030 and at 1 % more, the old levels and a new search are refused. A refusal does not show that the cell can fail there.
 
 **A crossing at a larger budget.** [pulse.cpp](src/pulse.cpp) holds the bit lines at their respective stored rails and selects six offsets of ±30 mV. In 0.001 ps the low node rises linearly from 0 to 0.451 V while the high node rises from 0.9 V to 0.422 V above the supply. Along this path set the injected current to the signed charge derivative minus the model flow. The program encloses the integral of its magnitude over 512 subintervals, giving at most **1.425275 fC** per node. This crosses half supply with an extreme overshoot. The threshold above 1.029 fC and subsequent bit retention remain open.

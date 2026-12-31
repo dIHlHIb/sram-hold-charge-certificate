@@ -32,7 +32,7 @@ Use a writable copy, Python 3.10+ and Lean 4.19.0 on your path. Set `PYTHON`, `L
 ./run.sh ../45nm_HP.pm
 ```
 
-The first checks archived bounds, exact arithmetic, Lean proofs, closed examples and rejection controls. The second also regenerates device bounds with C++17 and the PTM 45 nm HP v4.0 card from the [PTM site](https://mec.umn.edu/ptm). The card is not redistributed. Its SHA-256 is in the [manifest](manifest.json). Both commands were tested on macOS arm64. Success ends in `VERDICT PASS`.
+The first checks archived bounds, exact arithmetic, Lean proofs, closed examples and rejection controls. The second also regenerates device bounds with C++17 and the PTM 45 nm HP v4.0 card from the [PTM site](https://mec.umn.edu/ptm). The card is not redistributed. The [public v4.0 file](https://drive.google.com/file/d/1H5eUrlxDpi2Sdmf5W9rCsjBRjttYPFZs/view), SHA-256 `c9ed2e513523c57a76912a35b2860cb85e4aaa3402b69757d84efa9cc2fb8410`, is accepted, and so is the archived copy whose SHA-256 is in the [manifest](manifest.json). The checks after that are the same. Both commands were tested on macOS arm64. Success ends in `VERDICT PASS`.
 
 [Lean](lean/Decision.lean) proves conditional lower bounds on both lines and iterates them. The positive conclusion gives more than 710 mV in evaluation, more than 700 mV during restoration and at least 997 mV at launch. The upper guard needs the paper argument. The negative conclusion uses a fast-slice implication conditional on the guard. The [circuit reduction, storage, sensing and recovery analysis](PROOF.md#8-what-lean-proves) remain on paper. [Dependencies](evidence/lean.txt) · [Margins](evidence/schedule.txt) · [License](LICENSE)
 

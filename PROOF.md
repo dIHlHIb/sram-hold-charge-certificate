@@ -65,6 +65,15 @@ Kirchhoff's law reads `dH/dt ∈ 𝔉 + injected current`. Terminal currents of 
 device are kept together. Nothing is claimed about how close this law is to any
 simulator or to silicon.
 
+A **solution** has locally absolutely continuous total charges that satisfy this
+inclusion almost everywhere, and node voltages that are continuous between bit-line
+jumps. A jump means that both one-sided limits exist. There the total charges stay
+fixed and the bit lines are taken along the straight path from the left limit to the
+value at that instant and on to the right limit. The node voltages follow
+continuously, with the charge held fixed. At `t = 0` only the second part is used. This
+picks the branch connected to the state before the jump. That the charge determines
+the voltage is proved only inside the grid rectangle of section 3, not everywhere.
+
 ## 2. Coordinates
 
     x = (V − VQ, VQB)                    how far each node is from its stored level
@@ -167,21 +176,57 @@ on `I` only by `src/start.hpp`.
 
 ## 7. First contact
 
-A solution exists locally: with `x` recovered from `z` (section 3), the inclusion
-`dz/dt ∈ F(x(z,t)) + u(t)` has compact convex values, closed graph and an
-integrable injection. Take any solution. Write `W_p = p·z − K_p − A_p`. At `t = 0`,
-`W_p < 0` for every face. Suppose some `W_p` reaches 0, and let `t*` be the first
-time.
+Fix the offsets. The **chart** is the grid rectangle of section 3.
+
+**The inverse is continuous in the controls too.** Extend the bit-line voltages to
+an open neighbourhood of `[0, V]²` by clipping them to that box. On the interior of
+the chart times this neighbourhood, the map (state, controls) → (charge, controls)
+is continuous, and by section 3 it is injective. Invariance of domain makes its
+image open and its inverse continuous.
+
+**Local existence between jumps.** Start from a state in the interior of the chart.
+Put `U(t) = ∫ u` from the start of the piece and solve for `w = z − U`. The right
+side `G(w,t) = F(x(w + U(t), t), t)`, with the bit lines at time `t`, has non-empty
+compact convex values. By section 1 and the continuity of the inverse, of `U` and of
+the bit lines it is upper semicontinuous jointly in `(w,t)`. Work in a small closed
+cylinder on which the inverse is defined and `G` is bounded. Take Euler polygons that
+use any allowed slope at each left end, for a time so short that they stay inside. As
+the mesh tends to zero a subsequence converges uniformly to a Lipschitz path. At an
+interior time where that path is differentiable, all slopes of fine enough polygons
+nearby lie in any given closed enlargement of `G` there, and so do their averages,
+because the enlargement is convex. Pass to the limit in the difference quotients, then
+shrink the enlargement: the path satisfies the inclusion almost everywhere. Adding `U`
+back gives a solution.
+
+Take any solution in the sense of section 1. Write `W_p = p·z − K_p − A_p`. Both `z`
+and the histories are continuous in time, also at a jump, so every `W_p` is. At
+`t = 0`, `W_p < 0` for every face. Suppose some `W_p` reaches 0, and let `t*` be the
+first time.
 
 **The state stays in kept tiles up to `t*`.** While all `W_p ≤ 0`, the charge
 satisfies `p·z ≤ K_p + A_p ≤ K_p + B·cap_p`, so whatever tile contains `x` is a
-kept one. Kept tiles do not touch the grid border (condition 1), so by
-continuity `x` cannot get there. In particular the solution exists up to `t*`
-and `x_i < V/2`.
+kept one. By condition 1 the kept tiles form a compact subset of the interior of the
+chart, in which `x_i < V/2`.
+
+* *Between jumps* `x` is continuous, so it cannot leave that subset. At a finite end
+  of a piece the currents are bounded there and `u` is integrable, so `z` has a limit.
+  By compactness, the one-sided limits of the bit lines and injectivity, `x` has a
+  limit too, in the same subset.
+* *At a jump* `z` and all `W_p` keep their values while the bit lines run along the
+  path of section 1. Every tile met on the way contains a voltage with this charge,
+  so it is kept. The local inverse continues the voltage along the path, and
+  compactness carries it to the end of the path, inside the same subset.
+
+The inclusion then starts again from the new voltage. There are finitely many jumps
+in any bounded time, so nothing stops the solution before `t*`, and `x_i < V/2` until
+then.
 
 **The contact cannot happen.** Let `W_p(t*) = 0` and let `T` be any tile that the
-state visits at times arbitrarily close to `t*`. Tiles are closed, so `x(t*) ∈ T`.
-At that point `p·z − K_p = A_p ≥ 0`, so condition 2 applies to `(T, p)`.
+state visits at times approaching `t*` **from the left**. At those times `z ∈ Z_T`.
+The box `Z_T` is closed and `z` is continuous, so `z(t*) ∈ Z_T`. This holds even if a
+bit line jumps at `t*` and `x(t*)` itself lies in another tile, because `Z_T` is valid
+for all bit-line voltages. At that charge `p·z − K_p = A_p ≥ 0`, so condition 2
+applies to `(T, p)`.
 If `T` passed by **(impossible)**, then at `t*`
 
     q·z − K_q > c (p·z − K_p) + B·C_qp(c) = c A_p + B·C_qp(c) ≥ A_q ,
@@ -199,12 +244,16 @@ As `W_p → 0` the right side becomes negative. So `W_p`, which is negative befo
 Contradiction.
 
 Therefore `W_p < 0` for all faces and all times, the state stays in kept tiles,
-and both `x_i < V/2` forever. ∎
+also along the path inserted at each jump, and both `x_i < V/2` forever. ∎
 
-**Bit-line jumps.** At a jump the charge and the histories do not change. Replace
-the jump by a continuous path of bit-line voltages at that instant: all `W_p` stay
-as they are, so by the kept-tile argument `x` follows continuously inside kept
-tiles. The same conclusions hold afterwards.
+**Correction, 31 December 2026.** From the first version of 28 December 2026 this
+section said "Tiles are closed, so `x(t*) ∈ T`". That is false when a bit line jumps
+exactly at `t*`: the voltage before the jump lies in `T`, the voltage at `t*` need
+not. The closing remark on jumps spoke only about what happens afterwards. The step
+needs only `z(t*) ∈ Z_T`, which is what is now proved. The same revision states what a
+solution is (section 1) and writes out local existence and continuation, which were
+only asserted. The finite test of section 6 is unchanged, and so is every number that
+rests on it.
 
 ## 8. What has to be trusted
 
@@ -220,13 +269,16 @@ is the smallest decay rate times the `1e−9` by which the search raises each le
 it measures that step, not a distance to failure. The audit takes `Z_T`, `F_T`
 and the faces from the checker, so it does not test the enclosures themselves.
 
-`lean/` proves the logical step of sections 5 to 7 as a conditional theorem, for
-continuous node voltages. The row theorems start in the 0.25 mV square. To use
+`lean/` proves the logical step of sections 5 to 7 as a conditional theorem. The row
+theorems assume continuous node voltages and start in the 0.25 mV square. To use
 the larger rectangle I, supply chart membership and strict initial faces from
-section 4 to the general tile theorem. Existence and bit-line jumps are
-argued only here. No run of the checker is turned into a Lean certificate. The
-interval evaluation of the device law is **not** in Lean; its results enter as
-hypotheses.
+section 4 to the general tile theorem. `first_contact_jumps` allows the voltage to
+jump. It assumes that at any exit from the chart some point of the chart boundary
+carries the charge of that instant, within the charge box of every tile containing
+it. The path of section 1 gives this, as argued in section 7. That argument, the
+inverse and existence are only on paper. No run of the checker is turned into a Lean
+certificate. The interval evaluation of the device law is **not** in Lean; its
+results enter as hypotheses.
 
 The refusal of `1.01 B` shows that the certificate has little slack: with the
 same faces, and with a new search, the checker does not accept it. It does **not**

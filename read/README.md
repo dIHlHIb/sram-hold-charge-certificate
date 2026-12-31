@@ -25,7 +25,7 @@ The 50 mV target, loads, slew envelope and budgets are design assumptions. There
 
 ## Run locally
 
-Use Python 3.10 or later (standard library), a C++17 compiler with IEEE binary64, and **Lean 4.19.0** with its bundled standard library. No Mathlib, network access or package installation is needed during replay. The only external data file is the reader's original **PTM 45 nm HP bulk card, version 4.0**, available from the [PTM model collection](https://mec.umn.edu/ptm). Its required SHA-256 is in [manifest.json](manifest.json). The card and parameter table are excluded.
+Use Python 3.10 or later (standard library), a C++17 compiler with IEEE binary64, and **Lean 4.19.0** with its bundled standard library. No Mathlib, network access or package installation is needed during replay. The only external data file is the reader's original **PTM 45 nm HP bulk card, version 4.0**, available from the [PTM model collection](https://mec.umn.edu/ptm). The [public v4.0 file](https://drive.google.com/file/d/1H5eUrlxDpi2Sdmf5W9rCsjBRjttYPFZs/view), SHA-256 `c9ed2e513523c57a76912a35b2860cb85e4aaa3402b69757d84efa9cc2fb8410`, is accepted, and so is the archived copy whose SHA-256 is in [manifest.json](manifest.json). The checks after that are the same. The card and parameter table are excluded.
 
 From this directory, with the card saved separately as `45nm_HP.pm` in the parent directory, run
 

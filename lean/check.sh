@@ -37,7 +37,7 @@ bad='sorry|sorryAx|admit|axiom|unsafe|native_decide|ofReduceBool|ofReduceNat|imp
 if grep -En "(^|[^[:alnum:]_])($bad)([^[:alnum:]_]|$)" ./*.lean; then
   fail "Forbidden declaration or proof shortcut"
 fi
-for name in Windows History Evolution Contact Tiles AC Hold Checker; do
+for name in Windows History Evolution Contact Tiles Jumps AC Hold Checker; do
   echo "Checking $name"
   "$LEAN" -j1 -DwarningAsError=true -o "$build/$name.olean" "$name.lean"
 done

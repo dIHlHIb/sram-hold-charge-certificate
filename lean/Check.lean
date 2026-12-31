@@ -1,4 +1,5 @@
 import Checker
+import Jumps
 
 #print axioms Hold.local_of_locallyIntegrable
 #print axioms Hold.Window.budget_nonneg
@@ -42,6 +43,9 @@ import Checker
 #print axioms Hold.Audit.retained
 #print axioms Hold.Audit.near
 #print axioms Hold.first_contact_tiles
+#print axioms Hold.chargeBox_closed
+#print axioms Hold.near_jump
+#print axioms Hold.first_contact_jumps
 #print axioms Hold.primitive_deriv_ae
 #print axioms Hold.Solution.of_ac
 #print axioms Hold.first_contact_ac

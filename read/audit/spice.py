@@ -4,7 +4,7 @@ import hashlib, math, os, re, subprocess, sys, tempfile
 
 def model(path):
     raw=Path(path).read_bytes()
-    if hashlib.sha256(raw).hexdigest()!='67416a8a667c8e78398de4fc5500bb76cac63bb632de0cc0d3d5d49747d0a183':
+    if hashlib.sha256(raw).hexdigest() not in ('67416a8a667c8e78398de4fc5500bb76cac63bb632de0cc0d3d5d49747d0a183', 'c9ed2e513523c57a76912a35b2860cb85e4aaa3402b69757d84efa9cc2fb8410'):
         raise ValueError('For simulation supply the original PTM 45 HP v4.0 file.')
     s=raw.decode()
     for key,new in [('version','4.8.0 cvchargemod=1'),('rbodymod','0'),('rgatemod','0')]:

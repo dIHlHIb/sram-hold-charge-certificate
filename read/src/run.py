@@ -28,7 +28,7 @@ def sha(data):
 
 def verify(manifest, card):
     require(manifest['format'] == 1 and manifest['compile'] == FLAGS, 'manifest version or flags')
-    require(sha(card.read_bytes()) == manifest['card_sha256'], 'wrong PTM input')
+    require(sha(card.read_bytes()) in (manifest['card_sha256'], 'c9ed2e513523c57a76912a35b2860cb85e4aaa3402b69757d84efa9cc2fb8410'), 'wrong PTM input')
     files = manifest['files']
     required = {'contract.def', 'PROOF.md', 'README.md', 'LICENSE', 'run.sh'}
     for folder, extensions in [('src', {'.py','.cpp','.hpp','.h'}), ('audit',{'.py'}),

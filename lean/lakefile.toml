@@ -9,4 +9,4 @@ rev = "v4.19.0"
 
 [[lean_lib]]
 name = "Checker"
-roots = ["Windows", "History", "Evolution", "Contact", "Tiles", "AC", "Hold", "Checker"]
+roots = ["Windows", "History", "Evolution", "Contact", "Tiles", "Jumps", "AC", "Hold", "Checker"]
